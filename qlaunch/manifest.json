@@ -1,0 +1,9 @@
+{
+  "id": "qlaunch",
+  "name": "Qlaunch",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "One quiet full-screen launcher with two modes: a search that tolerates typos, and the whole vault on a wheel. Alt+Q opens and closes it.",
+  "author": "Adam Waliszewski",
+  "isDesktopOnly": false
+}
