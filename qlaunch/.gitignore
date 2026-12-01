@@ -1,0 +1,12 @@
+# Obsidian stores each user's plugin settings here
+data.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Local Claude settings
+.claude/settings.local.json

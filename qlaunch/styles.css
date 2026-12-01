@@ -1,0 +1,972 @@
+/*
+ * Qlaunch — styles.
+ *
+ * Principle: quiet. A plain ground, 1 px dotted lines, small dots and letters. No fills,
+ * shadows, cards or accent colours: hierarchy comes only from text colour and weight.
+ *
+ * Qlaunch has its own colours (below), not the theme's, in a light and a dark set.
+ *
+ * Units. Everything is drawn on a 1440 x 900 reference screen and scaled uniformly:
+ * --u is the length of one "design px". The wheel sets the root font-size to --u and
+ * sizes itself in em (1em = 1 design px); the search panel multiplies --u directly, so
+ * the same panel also works in the mobile tab, where --u is a fixed length.
+ *
+ * Contents: 1 tokens and root · 2 wheel · 3 doors and modes · 4 settings wheel panel
+ *           5 corner controls · 6 search panel · 7 mobile tab · 8 reduced motion
+ */
+
+/* ---------- 1. tokens and root ---------- */
+
+.qlaunch,
+.ql-tab,
+.ql-cheat-settings {
+  --ql-bg: #ffffff;
+  --ql-fg: #111111; /* active text, selected row, match highlight, open folder */
+  --ql-folder: #444444; /* folder names, pill text, "3 matches" */
+  --ql-file: #6b6b6b; /* file names */
+  --ql-meta: #6b6b6b; /* meta text, hints, door names, unselected rows, icons */
+  --ql-body: #333333;
+  --ql-faint: #b0b0b0; /* placeholder, grey completion */
+  --ql-line: #b8b8b8; /* ring in use, pill and keycap outlines */
+  --ql-line-mid: #d2d2d2; /* door arcs, inner two */
+  --ql-line-off: #e6e6e6; /* idle rings, outer door arc */
+  --ql-dot-folder: #555555;
+  --ql-dot-file: #b0b0b0;
+}
+
+.qlaunch[data-theme="dark"],
+.ql-tab[data-theme="dark"] {
+  --ql-bg: #151515;
+  --ql-fg: #f3f3f3;
+  --ql-folder: #cfcfcf;
+  --ql-file: #a0a0a0;
+  --ql-meta: #a0a0a0;
+  --ql-body: #d6d6d6;
+  --ql-faint: #666666;
+  --ql-line: #5c5c5c;
+  --ql-line-mid: #424242;
+  --ql-line-off: #2e2e2e;
+  --ql-dot-folder: #bdbdbd;
+  --ql-dot-file: #666666;
+}
+
+/* Desktop: an overlay over the whole window. Dialog layer — above the ribbon, sidebars, tabs
+   and status bar, below notices and menus. */
+.qlaunch {
+  --u: min(calc(100vw / 1440), calc(100vh / 900));
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-modal, 50);
+  overflow: hidden;
+  background: var(--ql-bg);
+  color: var(--ql-fg);
+  font-family: var(--font-interface);
+  font-weight: 400;
+  font-size: var(--u); /* 1em = 1 design px */
+  line-height: normal;
+  user-select: none;
+  outline: none;
+  animation: ql-fade 140ms ease-out;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.qlaunch.is-instant {
+  animation: none;
+}
+
+.qlaunch [hidden] {
+  display: none !important;
+}
+
+@keyframes ql-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Buttons: no theme styling at all (Obsidian styles every button). */
+.qlaunch .ql-item .ql-btn,
+.qlaunch .ql-tools .ql-tool,
+.qlaunch .ql-crumbs .ql-crumb,
+.qlaunch .ql-door-hint {
+  all: unset;
+  box-sizing: border-box;
+  box-shadow: none;
+  background: none;
+}
+
+/* ---------- 2. wheel ---------- */
+
+.qlaunch .ql-stage {
+  position: absolute;
+  left: -120em;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+
+.qlaunch .ql-ring {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1px dotted var(--ql-line-off);
+  transition: border-color 180ms ease;
+}
+.qlaunch .ql-ring.is-on {
+  border-color: var(--ql-line);
+}
+.qlaunch .ql-ring.is-optional:not(.is-on) {
+  border-color: transparent;
+}
+
+.qlaunch .ql-name {
+  position: absolute;
+  left: 154em;
+  top: 0;
+  transform: translate(0, -50%);
+}
+.qlaunch .ql-name-text {
+  display: block;
+  max-width: calc(136em / 26);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 26em;
+  font-weight: 600;
+}
+.qlaunch .ql-crumbs {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: 136em;
+  margin-bottom: 6em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4em;
+}
+.qlaunch .ql-crumbs .ql-crumb {
+  max-width: calc(136em / 12.75);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.75em;
+  line-height: 1.4;
+  color: var(--ql-meta);
+  cursor: pointer;
+}
+.qlaunch .ql-crumbs .ql-crumb:hover {
+  color: var(--ql-fg);
+}
+
+.qlaunch .ql-item {
+  position: absolute;
+  transform: translate(0, -50%);
+  transition: left 120ms cubic-bezier(0.2, 0.7, 0.2, 1), top 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.qlaunch .ql-item .ql-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  margin: 0 -0.2em;
+  padding: 0.12em 0;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--ql-file);
+  cursor: default;
+  transition: color 120ms ease, font-size 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.qlaunch .ql-item.is-pick .ql-btn {
+  cursor: pointer;
+}
+.qlaunch .ql-item .ql-btn:focus-visible {
+  outline: 1px dotted var(--ql-fg);
+  outline-offset: 0.2em;
+}
+.qlaunch .ql-dot {
+  flex: none;
+  width: 0.4em;
+  height: 0.4em;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1px solid var(--ql-dot-file);
+  background: var(--ql-dot-file);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.qlaunch .ql-label {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.qlaunch .ql-arrow {
+  font-weight: 400;
+  color: var(--ql-meta);
+}
+.qlaunch .ql-item.is-folder .ql-btn {
+  color: var(--ql-folder);
+}
+.qlaunch .ql-item.is-folder .ql-dot {
+  border-color: var(--ql-dot-folder);
+  background: var(--ql-bg);
+}
+.qlaunch .ql-item.is-hot .ql-btn,
+.qlaunch .ql-item.is-open .ql-btn {
+  color: var(--ql-fg);
+}
+.qlaunch .ql-item.is-hot .ql-dot {
+  border-color: var(--ql-fg);
+  background: var(--ql-fg);
+}
+.qlaunch .ql-item.is-folder.is-hot .ql-dot {
+  background: var(--ql-bg);
+}
+.qlaunch .ql-item.is-open .ql-btn {
+  font-weight: 600;
+}
+.qlaunch .ql-item.is-open .ql-dot,
+.qlaunch .ql-item.is-folder.is-open .ql-dot {
+  border-color: var(--ql-fg);
+  background: var(--ql-fg);
+}
+
+@keyframes ql-ring-in {
+  from { opacity: 0; transform: translateX(-0.5em); }
+  to { opacity: 1; transform: none; }
+}
+.qlaunch .ql-item.is-fade .ql-btn {
+  animation: ql-ring-in 170ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--ql-delay, 0ms);
+}
+
+
+/* ---------- 3. doors and modes ---------- */
+
+/*
+ * The overlay is always in exactly one mode (data-mode on the root). Each mode shows the
+ * other as a door on the edge of the screen: three dotted arcs, a name and a one-line hint.
+ * Both modes stay in the document, so their state survives a switch; the incoming one
+ * fades in and nothing slides.
+ */
+
+.qlaunch .ql-ring,
+.qlaunch .ql-arc {
+  pointer-events: none;
+}
+
+.qlaunch .ql-arc {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1px dotted var(--ql-line-mid);
+}
+.qlaunch .ql-arc.is-outer {
+  border-color: var(--ql-line-off);
+}
+
+.qlaunch .ql-door-hint {
+  position: absolute;
+  font-size: 12em;
+  line-height: 1.3333;
+  padding: 0.1667em 0;
+  white-space: nowrap;
+  color: var(--ql-meta);
+  cursor: pointer;
+}
+.qlaunch .ql-door-hint:hover {
+  color: var(--ql-fg);
+}
+
+/* The door to Browse is the wheel itself, docked: ring 1 plus two arcs, the vault name, a hint. */
+
+.qlaunch .ql-door-hint-browse {
+  left: calc(154em / 12);
+  top: calc(24em / 12);
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.qlaunch .ql-keycap {
+  display: inline-block;
+  min-width: 0.9091em;
+  padding: 0 0.3636em;
+  border: 1px dotted var(--ql-line);
+  border-radius: 0.3636em;
+  text-align: center;
+  font-size: 0.9167em;
+  line-height: 1.4545;
+}
+
+.qlaunch[data-mode="search"] .ql-ring {
+  border-color: transparent;
+}
+.qlaunch[data-mode="search"] .ql-ring:first-child {
+  border-color: var(--ql-line-mid);
+}
+.qlaunch[data-mode="search"] .ql-name-text {
+  color: var(--ql-meta);
+}
+/* Hidden, not removed: the items keep their place, so waking the wheel is one fade. */
+.qlaunch[data-mode="search"] .ql-items {
+  visibility: hidden;
+  pointer-events: none;
+}
+.qlaunch[data-mode="browse"] .ql-items {
+  animation: ql-fade 170ms ease-out both;
+}
+.qlaunch[data-mode="browse"] .ql-stage .ql-arc,
+.qlaunch[data-mode="browse"] .ql-door-hint-browse {
+  display: none;
+}
+.qlaunch .ql-name-text {
+  transition: color 150ms ease;
+}
+
+/* The door to Search: the same three arcs mirrored on the right edge. */
+
+.qlaunch .ql-door {
+  position: absolute;
+  right: -120em;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+.qlaunch .ql-door-name {
+  position: absolute;
+  right: calc(34em / 26);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 26em;
+  line-height: 1.2;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ql-meta);
+  pointer-events: none;
+}
+.qlaunch .ql-door-hint-search {
+  right: calc(34em / 12);
+  top: calc(50% + 24em / 12);
+}
+.qlaunch[data-mode="browse"] .ql-door,
+.qlaunch[data-mode="browse"] .ql-door-name,
+.qlaunch[data-mode="browse"] .ql-door-hint-search {
+  animation: ql-fade 150ms ease-out both;
+}
+.qlaunch[data-mode="search"] .ql-door,
+.qlaunch[data-mode="search"] .ql-door-name,
+.qlaunch[data-mode="search"] .ql-door-hint-search {
+  display: none;
+}
+
+/* Search steps back while Browse is in front, but keeps the keyboard focus: its field must
+   stay focusable, so it is made invisible rather than hidden. */
+.qlaunch > .ql-search {
+  position: absolute;
+  left: calc(50% - 210 * var(--u));
+  top: calc(50% - 23 * var(--u));
+  width: calc(420 * var(--u));
+}
+.qlaunch[data-mode="search"] > .ql-search {
+  animation: ql-fade 150ms ease-out both;
+}
+.qlaunch[data-mode="browse"] > .ql-search {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.qlaunch .ql-rule {
+  height: 0;
+  border-top: 1px dotted var(--ql-line);
+}
+
+/* ---------- 4. settings wheel: side panel ---------- */
+
+.qlaunch .ql-panel {
+  position: absolute;
+  left: 740em;
+  top: 0;
+  width: 380em;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16em;
+  pointer-events: none;
+}
+.qlaunch .ql-desc {
+  font-size: 12.75em;
+  color: var(--ql-meta);
+}
+.qlaunch .ql-sample {
+  font-size: 14em; /* the wheel's item size: C.FONT in main.js — keep in sync */
+  line-height: 1.75;
+  color: var(--ql-body);
+  white-space: pre-line;
+}
+
+/* ---------- 5. corner controls ---------- */
+
+.qlaunch .ql-tools {
+  position: absolute;
+  right: 22em;
+  top: 16em;
+  display: flex;
+  align-items: center;
+  gap: 2em;
+}
+.qlaunch .ql-tools .ql-tool {
+  display: flex;
+  padding: 0.85em;
+  font-size: 13em;
+  cursor: pointer;
+  color: var(--ql-meta);
+}
+.qlaunch .ql-tools .ql-tool:focus-visible {
+  outline: 1px dotted var(--ql-fg);
+}
+.qlaunch .ql-tools .ql-tool[aria-pressed="true"] {
+  color: var(--ql-fg);
+}
+.qlaunch .ql-ico-settings {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 1.05em;
+  height: 0.9em;
+}
+.qlaunch .ql-ico-settings i {
+  position: relative;
+  display: block;
+  height: 0;
+  width: 100%;
+  border-top: 1px solid currentColor;
+}
+.qlaunch .ql-ico-settings i::after {
+  content: '';
+  position: absolute;
+  top: -0.2em;
+  width: 0.36em;
+  height: 0.36em;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: var(--ql-bg);
+}
+.qlaunch .ql-ico-settings i:first-child::after {
+  left: 58%;
+}
+.qlaunch .ql-ico-settings i:last-child::after {
+  left: 12%;
+}
+.qlaunch .ql-ico-theme {
+  display: block;
+  width: 0.9em;
+  height: 0.9em;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+.qlaunch .ql-ico-close {
+  position: relative;
+  display: block;
+  width: 0.9em;
+  height: 0.9em;
+}
+.qlaunch .ql-ico-close::before,
+.qlaunch .ql-ico-close::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -14%;
+  height: 128%;
+  width: 0;
+  border-left: 1px solid currentColor;
+}
+.qlaunch .ql-ico-close::before {
+  transform: rotate(45deg);
+}
+.qlaunch .ql-ico-close::after {
+  transform: rotate(-45deg);
+}
+
+
+/* ---------- 6. search panel ---------- */
+
+/* One column: the field, then pills, suggestions, the marker or count, and the list.
+   Sizes multiply --u, so the panel is the same in the overlay and in the mobile tab. */
+
+.ql-search {
+  color: var(--ql-fg);
+  font-family: var(--font-interface);
+  font-weight: 400;
+  line-height: normal;
+}
+
+.ql-search .ql-box {
+  position: relative;
+}
+
+/* The field: just text. No border, no underline, no fill. Same size and weight as the vault
+   name on its left, so the two read as equal choices.
+   The input and the painted copy under it (.ql-mirror) must share every metric. */
+.ql-search input.ql-input,
+.ql-search input.ql-input:hover,
+.ql-search input.ql-input:focus,
+.ql-search input.ql-input:focus-visible,
+.ql-search .ql-mirror {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: calc(8 * var(--u)) calc(60 * var(--u)) calc(8 * var(--u)) 0;
+  border: 0;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: calc(26 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+
+.ql-search input.ql-input,
+.ql-search input.ql-input:hover,
+.ql-search input.ql-input:focus,
+.ql-search input.ql-input:focus-visible {
+  position: relative;
+  display: block;
+  height: auto;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  color: var(--ql-fg);
+  caret-color: var(--ql-fg);
+  user-select: text;
+}
+
+.ql-search input.ql-input::placeholder {
+  color: var(--ql-faint);
+  opacity: 1;
+}
+
+/* While a #/@ token is being typed the copy underneath draws the text, followed by the grey
+   completion; the input keeps the cursor. */
+.ql-search input.ql-input.is-painted {
+  color: transparent;
+}
+
+.ql-search .ql-mirror {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  color: var(--ql-fg);
+  white-space: pre;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ql-search .ql-ghost {
+  color: var(--ql-faint);
+}
+
+/* Buttons here are just text (Obsidian styles every button). */
+.ql-search .ql-box button,
+.ql-search .ql-col button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.ql-search button.ql-help,
+.ql-search button.ql-clear {
+  position: absolute;
+  top: calc(10 * var(--u));
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+  line-height: calc(28 * var(--u));
+  text-align: center;
+  color: var(--ql-meta);
+  transition: color 150ms ease;
+}
+.ql-search button.ql-help {
+  right: 0;
+  font-size: calc(16 * var(--u));
+}
+/* Clear button: only while the field has text */
+.ql-search button.ql-clear {
+  display: none;
+  right: calc(30 * var(--u));
+  font-size: calc(20 * var(--u));
+}
+.ql-search.has-text button.ql-clear {
+  display: block;
+}
+.ql-search button.ql-help:hover,
+.ql-search button.ql-clear:hover,
+.ql-search button.ql-help.is-active {
+  color: var(--ql-fg);
+}
+
+/* The column under the field. In the overlay it scrolls inside itself, so a long list never
+   moves the field; the last lines fade out instead of showing a scrollbar. */
+.ql-search .ql-col {
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(8 * var(--u));
+}
+.ql-search .ql-col > * {
+  flex: none;
+}
+.qlaunch > .ql-search .ql-col {
+  max-height: calc(50vh - 72 * var(--u));
+  padding-bottom: calc(28 * var(--u));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28 * var(--u)), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28 * var(--u)), transparent);
+}
+.qlaunch > .ql-search .ql-col::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pills: filters taken out of the field. A dotted capsule; the whole pill is a button that removes it. */
+
+.ql-search .ql-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  margin-bottom: calc(12 * var(--u));
+}
+.ql-search .ql-pills:empty,
+.ql-search .ql-suggest:empty,
+.ql-search .ql-status:empty,
+.ql-cheat:empty {
+  display: none;
+}
+.ql-search button.ql-pill {
+  display: inline-flex;
+  align-items: center;
+  height: calc(26 * var(--u));
+}
+.ql-search .ql-pill-face {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  box-sizing: border-box;
+  height: calc(26 * var(--u));
+  padding: 0 calc(10 * var(--u));
+  border: 1px dotted var(--ql-line);
+  border-radius: 9999px;
+  color: var(--ql-folder);
+  font-size: calc(12.75 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+}
+.ql-search .ql-pill-x {
+  color: var(--ql-meta);
+  transition: color 150ms ease;
+}
+.ql-search button.ql-pill:hover .ql-pill-x {
+  color: var(--ql-fg);
+}
+.ql-search button.ql-pills-clear {
+  height: calc(26 * var(--u));
+  margin-left: auto;
+  color: var(--ql-meta);
+  font-size: calc(12 * var(--u));
+  line-height: calc(26 * var(--u));
+  transition: color 150ms ease;
+}
+.ql-search button.ql-pills-clear:hover {
+  color: var(--ql-fg);
+}
+
+/* Suggestions for the #tag or @date being typed. The chosen one is darker and semibold. */
+
+.ql-search .ql-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(4 * var(--u)) calc(18 * var(--u));
+  margin-bottom: calc(12 * var(--u));
+}
+.ql-search button.ql-tag {
+  padding: calc(3 * var(--u)) 0;
+  color: var(--ql-meta);
+  font-size: calc(12.75 * var(--u));
+}
+.ql-search .ql-hint {
+  margin-left: auto;
+  color: var(--ql-meta);
+  font-size: calc(12 * var(--u));
+}
+.ql-search .ql-dates {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: calc(12 * var(--u));
+}
+.ql-search button.ql-date {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(16 * var(--u));
+  padding: calc(5 * var(--u)) 0;
+  color: var(--ql-meta);
+}
+.ql-search .ql-date-name {
+  font-size: calc(14 * var(--u));
+}
+.ql-search .ql-date-range {
+  color: var(--ql-meta);
+  font-size: calc(12.75 * var(--u));
+  font-weight: 400;
+}
+.ql-search button.ql-tag:hover,
+.ql-search button.ql-date:hover .ql-date-name {
+  color: var(--ql-fg);
+}
+.ql-search button.ql-tag.is-selected,
+.ql-search button.ql-date.is-selected .ql-date-name {
+  color: var(--ql-fg);
+  font-weight: 600;
+}
+
+/* The line above the list: the "recently opened" marker, or the result count in small capitals. */
+
+.ql-search .ql-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(2 * var(--u)) calc(14 * var(--u));
+  min-height: calc(16 * var(--u));
+  margin-bottom: calc(8 * var(--u));
+  color: var(--ql-meta);
+}
+.ql-search .ql-recent {
+  display: block;
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+}
+.ql-search .ql-count,
+.ql-cheat .ql-cheat-title {
+  font-size: calc(11.75 * var(--u));
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ql-search .ql-warn {
+  color: var(--ql-folder);
+  font-size: calc(12 * var(--u));
+}
+
+/* Rows. The selected one is darker and semibold — no fill, no marker. */
+
+.ql-search .ql-row {
+  padding: calc(5 * var(--u)) 0;
+  color: var(--ql-meta);
+  cursor: pointer;
+}
+.ql-search .ql-head {
+  display: flex;
+  align-items: baseline;
+}
+.ql-search .ql-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: calc(15 * var(--u));
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.ql-search .ql-row.is-selected .ql-title {
+  color: var(--ql-fg);
+  font-weight: 600;
+}
+/* File type label next to the name (base, canvas, folder) */
+.ql-search .ql-kind {
+  margin-left: calc(8 * var(--u));
+  color: var(--ql-meta);
+  font-size: calc(12.75 * var(--u));
+  font-weight: 400;
+}
+.ql-search .ql-meta {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: baseline;
+  gap: calc(16 * var(--u));
+  min-width: 0;
+  max-width: 55%;
+  margin-left: calc(16 * var(--u));
+  color: var(--ql-meta);
+  font-size: calc(12.75 * var(--u));
+  line-height: 1.412;
+  white-space: nowrap;
+}
+.ql-search .ql-path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ql-search .ql-when {
+  flex: none;
+}
+/* "3 matches ›" / "4 items ›": expands the row in place; the arrow turns when open. */
+.ql-search button.ql-more {
+  flex: none;
+  color: var(--ql-folder);
+}
+.ql-search button.ql-more:hover {
+  color: var(--ql-fg);
+}
+.ql-search button.ql-more::after {
+  content: ' ›';
+}
+.ql-search button.ql-more.is-open::after {
+  content: ' ⌄';
+}
+.ql-search .ql-extra,
+.ql-search .ql-snippet {
+  color: var(--ql-meta);
+  font-size: calc(12.75 * var(--u));
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.ql-search .ql-group.is-open > .ql-row .ql-snippet {
+  display: none;
+}
+.ql-search .ql-extra-label {
+  margin-right: calc(8 * var(--u));
+}
+/* The matched part of a name or line */
+.ql-search .ql-hl {
+  color: var(--ql-fg);
+  font-weight: 600;
+}
+
+/* Sub rows: the matching lines of a note, or the contents of a folder. Nesting indents. */
+
+.ql-search .ql-occs {
+  padding-left: calc(18 * var(--u));
+}
+.ql-search .ql-occ {
+  display: flex;
+  align-items: baseline;
+  padding: calc(5 * var(--u)) 0;
+  color: var(--ql-meta);
+  font-size: calc(12.75 * var(--u));
+  line-height: 1.45;
+  cursor: pointer;
+}
+.ql-search .ql-occ.is-selected {
+  color: var(--ql-fg);
+}
+.ql-search .ql-line {
+  flex: none;
+  min-width: 1.6em;
+  margin-right: calc(12 * var(--u));
+  color: var(--ql-meta);
+  font-size: calc(12 * var(--u));
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.ql-search .ql-occ-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ql-search .ql-occ.ql-child {
+  justify-content: space-between;
+}
+.ql-search .ql-occ .ql-meta {
+  font-size: calc(12 * var(--u));
+}
+
+/* Cheat sheet: an example in a monospace face, what it does on the right. */
+
+.ql-cheat .ql-cheat-sec + .ql-cheat-sec {
+  margin-top: calc(18 * var(--u));
+}
+.ql-cheat .ql-cheat-title {
+  margin-bottom: calc(8 * var(--u));
+  color: var(--ql-meta);
+}
+.ql-cheat .ql-cheat-item {
+  display: grid;
+  grid-template-columns: calc(170 * var(--u)) 1fr;
+  align-items: baseline;
+  gap: calc(16 * var(--u));
+  padding: calc(4 * var(--u)) 0;
+}
+.ql-cheat .ql-cheat-ex,
+.ql-search .ql-col button.ql-cheat-ex {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ql-fg);
+  font-family: var(--font-monospace);
+  font-size: calc(12.75 * var(--u));
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ql-cheat .ql-cheat-desc {
+  color: var(--ql-meta);
+  font-size: calc(12.75 * var(--u));
+  line-height: 1.45;
+}
+/* The same sheet in Obsidian's settings tab, in the theme's own colours. */
+.ql-cheat-settings {
+  --u: 1px;
+  --ql-fg: var(--text-normal);
+  --ql-meta: var(--text-muted);
+}
+
+/* ---------- 7. mobile tab ---------- */
+
+/* Phones and tablets: Search only, in a regular tab. No wheel, no doors; the tab scrolls. */
+
+.ql-tab {
+  --u: 1px;
+  overflow-y: auto;
+  padding: 10vh 16px 64px;
+  background: var(--ql-bg);
+  color: var(--ql-fg);
+}
+.ql-tab > .ql-search {
+  max-width: 680px;
+  margin: 0 auto;
+}
+/* No Tab key, so no hint. A pill looks 32 px tall but its button is 44 px. */
+.is-mobile .ql-tab {
+  --u: 1.0667px;
+}
+.is-mobile .ql-search .ql-hint {
+  display: none;
+}
+.is-mobile .ql-search .ql-pills {
+  gap: 0 6px;
+}
+.is-mobile .ql-search button.ql-pill,
+.is-mobile .ql-search button.ql-pills-clear,
+.is-mobile .ql-search button.ql-tag {
+  height: 44px;
+  line-height: 44px;
+}
+.is-mobile .ql-search .ql-pill-face {
+  height: 32px;
+}
+@media (max-width: 600px) {
+  .ql-cheat .ql-cheat-item {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* ---------- 8. reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .qlaunch,
+  .qlaunch *,
+  .ql-tab * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
