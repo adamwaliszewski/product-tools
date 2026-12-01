@@ -13,7 +13,7 @@
 :root {
   --bg: #EFEFF2; --fg: #0F2438; --muted: #4A5F75; --line: #B9C3CE; --raised: #E3E3E9;
   --paper: #FCFCFC; --ink: #0F2438; --ink-soft: #4A5F75; --paper-line: #DDE2E8;
-  --wplyw: #EF476F; --fach: #26547C; --maska: #FCFCFC; --paliwo: #FFD166; --droga: #06D6A0;
+  --influence: #EF476F; --craft: #26547C; --unmasked: #FCFCFC; --fuel: #FFD166; --path: #06D6A0;
   --on-suit: #FCFCFC; --on-bright: #0F2438;
   --shadow: 0 2px 3px rgba(15,36,56,.18), 0 22px 44px -18px rgba(15,36,56,.5);
   --display: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
@@ -44,15 +44,15 @@ h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 h1, h2, h3 { text-wrap: balance; font-family: var(--display); }
 button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--fach); outline-offset: 2px; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :focus-visible { outline-color: var(--paliwo); } }
-:root[data-theme="dark"] :focus-visible { outline-color: var(--paliwo); }
+:focus-visible { outline: 3px solid var(--craft); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :focus-visible { outline-color: var(--fuel); } }
+:root[data-theme="dark"] :focus-visible { outline-color: var(--fuel); }
 
-.s-wplyw { --suit: var(--wplyw); --on: var(--on-bright); }
-.s-fach { --suit: var(--fach); --on: var(--on-suit); }
-.s-maska { --suit: var(--maska); --on: var(--on-bright); --now: var(--ink); --now-on: var(--paper); }
-.s-paliwo { --suit: var(--paliwo); --on: var(--on-bright); }
-.s-droga { --suit: var(--droga); --on: var(--on-bright); }
+.s-influence { --suit: var(--influence); --on: var(--on-bright); }
+.s-craft { --suit: var(--craft); --on: var(--on-suit); }
+.s-unmasked { --suit: var(--unmasked); --on: var(--on-bright); --now: var(--ink); --now-on: var(--paper); }
+.s-fuel { --suit: var(--fuel); --on: var(--on-bright); }
+.s-path { --suit: var(--path); --on: var(--on-bright); }
 
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .mark { font: 500 .8rem/1.3 var(--body); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
@@ -116,7 +116,7 @@ h1 { font-size: clamp(3.6rem, 9.5vw, 6.6rem); line-height: .9; font-weight: 800;
 .steps li { display: grid; grid-template-columns: 3.1em minmax(0,1fr); gap: 8px; padding: 9px 8px; border-bottom: 1.5px solid var(--paper-line); line-height: 1.32; }
 .steps .min { font: 500 .96rem/1.4 var(--mono); color: var(--ink-soft); }
 .steps li.is-now { background: var(--now, var(--suit)); color: var(--now-on, var(--on)); }
-.s-maska header { box-shadow: inset 0 -1.5px 0 var(--paper-line); }
+.s-unmasked header { box-shadow: inset 0 -1.5px 0 var(--paper-line); }
 .steps li.is-now .min { color: inherit; }
 .exit { margin-top: auto; display: grid; gap: 3px; }
 .exit small { font-size: .78rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
@@ -169,12 +169,12 @@ h1 { font-size: clamp(3.6rem, 9.5vw, 6.6rem); line-height: .9; font-weight: 800;
   <nav class="topbar" aria-label="Views">
     <span class="mark">Mastermind for Product Leads</span>
     <div class="tabs">
-      <a href="#table" id="tabStol">Table</a>
-      <a href="#deck" id="tabTalia">Full deck</a>
+      <a href="#table" id="tabTable">Table</a>
+      <a href="#deck" id="tabDeck">Full deck</a>
     </div>
   </nav>
 
-  <main id="viewStol" style="display:grid;gap:40px">
+  <main id="viewTable" style="display:grid;gap:40px">
     <section class="stage" id="stage">
       <div class="panel">
         <div id="idle">
@@ -224,7 +224,7 @@ h1 { font-size: clamp(3.6rem, 9.5vw, 6.6rem); line-height: .9; font-weight: 800;
     </section>
   </main>
 
-  <main id="viewTalia" hidden style="gap:32px">
+  <main id="viewDeck" hidden style="gap:32px">
     <div class="deck-head">
       <h1>Full deck</h1>
       <p class="note">This view reveals every card, so don’t share it during a meeting. From here you can put a chosen card on the table or return a played one to the deck.</p>
@@ -235,114 +235,127 @@ h1 { font-size: clamp(3.6rem, 9.5vw, 6.6rem); line-height: .9; font-weight: 800;
 
 <script>
 const EMBLEMS = {
-  droga:  '<path d="M42 92V58L14 24l12-10 24 29 24-29 12 10-28 34v34z"/>',
-  fach:   '<path fill-rule="evenodd" d="M10 90V10l80 80zM26 74h26L26 48z"/>',
-  wplyw:  '<circle cx="50" cy="50" r="11"/><path fill-rule="evenodd" d="M50 6a44 44 0 1 0 0 88 44 44 0 0 0 0-88zm0 13a31 31 0 1 1 0 62 31 31 0 0 1 0-62z"/>',
-  maska:  '<path d="M48 6a44 44 0 0 0 0 88z"/><path opacity=".6" d="M52 6a44 44 0 0 1 0 88z"/>',
-  paliwo: '<path fill-rule="evenodd" d="M6 28h78v13h10v18H84v13H6zM17 39v22h16V39zm22 0v22h16V39z"/>'
+  path:  '<path d="M42 92V58L14 24l12-10 24 29 24-29 12 10-28 34v34z"/>',
+  craft:   '<path fill-rule="evenodd" d="M10 90V10l80 80zM26 74h26L26 48z"/>',
+  influence:  '<circle cx="50" cy="50" r="11"/><path fill-rule="evenodd" d="M50 6a44 44 0 1 0 0 88 44 44 0 0 0 0-88zm0 13a31 31 0 1 1 0 62 31 31 0 0 1 0-62z"/>',
+  unmasked:  '<path d="M48 6a44 44 0 0 0 0 88z"/><path opacity=".6" d="M52 6a44 44 0 0 1 0 88z"/>',
+  fuel: '<path fill-rule="evenodd" d="M6 28h78v13h10v18H84v13H6zM17 39v22h16V39zm22 0v22h16V39z"/>'
 };
 const svg = k => `<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">${EMBLEMS[k]}</svg>`;
 
 const SUITS = [
-  { id:'droga',  name:'Path' },
-  { id:'fach',   name:'Craft' },
-  { id:'wplyw',  name:'Influence' },
-  { id:'maska',  name:'Unmasked' },
-  { id:'paliwo', name:'Fuel' }
+  { id:'path',  name:'Path' },
+  { id:'craft',   name:'Craft' },
+  { id:'influence',  name:'Influence' },
+  { id:'unmasked',  name:'Unmasked' },
+  { id:'fuel', name:'Fuel' }
 ];
 const suitOf = id => SUITS.find(s => s.id === id);
 
 const C = (id, suit, title, task, steps, exit) => ({ id, suit, title, task, steps, exit });
 const CARDS = [
-  C('droga1','droga','The job you don’t want','Name the role that is the natural next step on your path, but one you have doubts about. Why do you still work as if it were your goal?',
+  C('path1','path','The job you don’t want','Name the role that is the natural next step on your path, but one you have doubts about. Why do you still work as if it were your goal?',
     [[2,'You write down the role and one doubt'],[4,'You explain where this goal came from'],[7,'The group asks: whose idea was this, and what happens if you let it go'],[2,'You say what this conversation changes']],
     'What will you stop doing if this isn’t your goal?'),
-  C('droga2','droga','Manager or expert','Choose your path for the next five years: people reporting to you, or the expert track to Principal. There is no middle option. You have 60 seconds to decide.',
+  C('path2','path','Manager or expert','Choose your path for the next five years: people reporting to you, or the expert track to Principal. There is no middle option. You have 60 seconds to decide.',
     [[1,'You choose and say it out loud'],[3,'You justify your choice'],[8,'The group defends the other path and shows what you lose'],[3,'You say whether your choice held up']],
     'What step this quarter will confirm this choice?'),
-  C('droga3','droga','One line on your CV','Five years have passed. Write one CV line about your biggest achievement of that period: what, where, and with what result.',
+  C('path3','path','One line on your CV','Five years have passed. Write one CV line about your biggest achievement of that period: what, where, and with what result.',
     [[2,'You write the line'],[3,'You read it and say why this one'],[7,'The group checks whether your current calendar leads there'],[3,'You pick one thing to change']],
     'What this quarter moves you closer to that line?'),
-  C('droga4','droga','A world without product managers','As of tomorrow, product management no longer exists as a profession. You keep your skills and your network. What will someone pay you for next month?',
+  C('path4','path','A world without product managers','As of tomorrow, product management no longer exists as a profession. You keep your skills and your network. What will someone pay you for next month?',
     [[3,'You write down three offers for the market'],[3,'You present them to the group'],[7,'The group says which one they’d buy and for how much'],[2,'You point to the offer that surprised you']],
     'Which of these skills are you underinvesting in today?'),
-  C('droga5','droga','Too comfortable','What in your work now runs on autopilot? Count the months since a task last truly stretched you beyond what you could do.',
+  C('path5','path','Too comfortable','What in your work now runs on autopilot? Count the months since a task last truly stretched you beyond what you could do.',
     [[2,'You count the months and pick an example'],[4,'You describe what now comes without effort'],[6,'The group proposes tasks that could stretch you'],[3,'You pick one of them']],
     'What hard task will you take on before the next meeting?'),
 
-  C('fach1','fach','You hire me when…','Finish the sentence: “You hire me when you need…”. The group writes its own version about you before hearing yours.',
+  C('craft1','craft','You hire me when…','Finish the sentence: “You hire me when you need…”. The group writes its own version about you before hearing yours.',
     [[3,'Everyone writes, without posting yet'],[2,'The group posts in the chat, you read yours'],[7,'We talk about the differences'],[3,'You revise your sentence']],
     'Do your LinkedIn and your actual work say the same thing today?'),
-  C('fach2','fach','The rusty skill','Pick a skill from your CV you haven’t used in a year: discovery, SQL, pricing, customer interviews. Rate it honestly from 1 to 5.',
+  C('craft2','craft','The rusty skill','Pick a skill from your CV you haven’t used in a year: discovery, SQL, pricing, customer interviews. Rate it honestly from 1 to 5.',
     [[2,'You pick it and rate it'],[4,'You explain what pushed it out'],[6,'The group designs a two-hour test of your rating'],[3,'You choose the test']],
     'When in the next two weeks will you take this test?'),
-  C('fach3','fach','What’s left after AI','List your tasks from last week. Mark what an AI agent could already do just as well. Look at what remains.',
+  C('craft3','craft','What’s left after AI','List your tasks from last week. Mark what an AI agent could already do just as well. Look at what remains.',
     [[4,'You list and mark'],[3,'You read out what remains'],[6,'The group asks whether that’s enough for a senior level'],[2,'You name your edge in one sentence']],
     'Which of the remaining skills is worth strengthening now?'),
-  C('fach4','fach','The habit that got you promoted','Name the habit you owe your seniority to. Show where it has started to limit you.',
+  C('craft4','craft','The habit that got you promoted','Name the habit you owe your seniority to. Show where it has started to limit you.',
     [[2,'You name the habit'],[4,'You give one situation where it helped and one where it hurt'],[6,'The group says where it sees this habit in you at our meetings'],[3,'You say what could replace it']],
     'In what situation will you try doing the opposite?'),
-  C('fach5','fach','No frameworks','A junior asks: “How do you know it’s a good product decision?” Answer in two sentences, with no framework names and no “it depends”.',
+  C('craft5','craft','No frameworks','A junior asks: “How do you know it’s a good product decision?” Answer in two sentences, with no framework names and no “it depends”.',
     [[3,'You write two sentences'],[2,'You read them to the group'],[7,'The group plays the junior and asks “why?” three times'],[3,'You revise your two sentences']],
     'What in your judgment can you still not explain?'),
 
-  C('wplyw1','wplyw','The person you can’t convince','Pick someone at work you regularly lose arguments to. For a while you play them, and the group tries to convince you. We leave the current dispute aside and look for the pattern.',
+  C('influence1','influence','The person you can’t convince','Pick someone at work you regularly lose arguments to. For a while you play them, and the group tries to convince you. We leave the current dispute aside and look for the pattern.',
     [[2,'You describe this person in three sentences'],[6,'You play them, the group tries to convince you'],[4,'You say what worked on you as this person'],[3,'The group names the pattern in your approach']],
     'Which argument will you stop using with this person?'),
-  C('wplyw2','wplyw','When you’re not in the room','What gets said about you in a meeting you’re not in? Write the version you want and the version you fear.',
+  C('influence2','influence','When you’re not in the room','What gets said about you in a meeting you’re not in? Write the version you want and the version you fear.',
     [[3,'You write both versions'],[2,'You read them to the group'],[7,'The group says which version it hears in your stories'],[3,'You pick one behavior to change']],
     'Who at work can you ask which version is true?'),
-  C('wplyw3','wplyw','Who shows up without the title','Your title and your place in the org chart disappear. Nobody has to listen to you. Who still comes to your meeting, and why?',
+  C('influence3','influence','Who shows up without the title','Your title and your place in the org chart disappear. Nobody has to listen to you. Who still comes to your meeting, and why?',
     [[3,'You write down names and reasons'],[3,'You talk through the list'],[6,'The group asks how you know and who’s missing'],[3,'You point to one missing person']],
     'What will you do for the person missing from this list?'),
-  C('wplyw4','wplyw','The trust account','Summarize last quarter like a bank statement: where trust came in, where it went out, and what’s left. Give specific situations.',
+  C('influence4','influence','The trust account','Summarize last quarter like a bank statement: where trust came in, where it went out, and what’s left. Give specific situations.',
     [[3,'You list deposits and withdrawals'],[4,'You read out the statement'],[5,'The group asks about the biggest withdrawal: was it worth it'],[3,'You decide what to spend the balance on']],
     'What cause is worth spending what’s left on?'),
-  C('wplyw5','wplyw','The sentence that’s waiting','You have an opinion about your product or company that hasn’t been voiced in any meeting for months. Say it here, in a full sentence.',
+  C('influence5','influence','The sentence that’s waiting','You have an opinion about your product or company that hasn’t been voiced in any meeting for months. Say it here, in a full sentence.',
     [[2,'You put the sentence together'],[3,'You say it and explain what’s behind it'],[7,'The group asks what’s holding you back and what the worst possible reaction is'],[3,'You draft the version to say at work']],
     'Who will you say this to, and when?'),
 
-  C('maska1','maska','Pretending to understand','Finish the sentence: “I pretend to understand…”. Finance, architecture, law, AI, anything. If someone in the group understands it, they explain it to you in 60 seconds.',
+  C('unmasked1','unmasked','Pretending to understand','Finish the sentence: “I pretend to understand…”. Finance, architecture, law, AI, anything. If someone in the group understands it, they explain it to you in 60 seconds.',
     [[1,'You finish the sentence'],[3,'You say how long this has gone on and how you cope'],[8,'The group explains and adds its own examples of pretending'],[3,'You choose who you’ll learn from']],
     'Who at work will you ask for an hour so you can stop pretending?'),
-  C('maska2','maska','Professional envy','Who do you envy professionally? Name the person and exactly what you envy. No “in a good way”.',
+  C('unmasked2','unmasked','Professional envy','Who do you envy professionally? Name the person and exactly what you envy. No “in a good way”.',
     [[2,'You pick the person'],[4,'You describe what exactly bothers you'],[6,'The group asks what this says about what you want'],[3,'You name the desire behind the envy']],
     'What part of this do you actually need?'),
-  C('maska3','maska','Success by accident','Pick a result you get credit for that was largely down to luck, timing, or other people’s work. Say it out loud.',
+  C('unmasked3','unmasked','Success by accident','Pick a result you get credit for that was largely down to luck, timing, or other people’s work. Say it out loud.',
     [[2,'You pick the result'],[5,'You break it down: mine, chance, others'],[5,'The group looks for what really was yours'],[3,'You separate what’s repeatable from luck']],
     'Who deserves a share of this credit, and do they know it?'),
-  C('maska4','maska','A review from your tech lead','Write three sentences about working with you, from the perspective of the tech lead or designer you work with most closely. No malice, full knowledge.',
+  C('unmasked4','unmasked','A review from your tech lead','Write three sentences about working with you, from the perspective of the tech lead or designer you work with most closely. No malice, full knowledge.',
     [[3,'You write the review'],[2,'You read it to the group'],[7,'The group asks about specific situations'],[3,'You judge how much of it is true']],
     'What will you ask this person directly before the next meeting?'),
-  C('maska5','maska','Introduce yourself without work','You have 60 seconds to introduce yourself. You can’t use your company name, job title, industry, or the word “product”.',
+  C('unmasked5','unmasked','Introduce yourself without work','You have 60 seconds to introduce yourself. You can’t use your company name, job title, industry, or the word “product”.',
     [[2,'You prepare'],[1,'You speak'],[9,'The group says what it heard and asks about what was missing'],[3,'You say what was hardest']],
     'What outside work did you run out of time for this year?'),
 
-  C('paliwo1','paliwo','Energy balance','List three things from the last two weeks that gave you energy and three that took it away. Tasks, people, situations.',
+  C('fuel1','fuel','Energy balance','List three things from the last two weeks that gave you energy and three that took it away. Tasks, people, situations.',
     [[3,'You write both lists'],[3,'You read them to the group'],[6,'The group looks for a pattern you can’t see'],[3,'You say which of this is in your hands']],
     'What one thing will you cut back on in the next two weeks?'),
-  C('paliwo2','paliwo','Why are you doing this?','Answer why you still do this job. Banned words: “impact”, “customers”, “growth”, “money”.',
+  C('fuel2','fuel','Why are you doing this?','Answer why you still do this job. Banned words: “impact”, “customers”, “growth”, “money”.',
     [[2,'You look for an answer'],[3,'You answer the group'],[7,'The group keeps asking “and why does that matter to you?” until you hit bottom'],[3,'You write down what’s left']],
     'How much of this does your current role give you?'),
-  C('paliwo4','paliwo','The four-day week','For one quarter you work four days a week. Your pay and expected results stay the same. What do you stop doing?',
+  C('fuel4','fuel','The four-day week','For one quarter you work four days a week. Your pay and expected results stay the same. What do you stop doing?',
     [[3,'You write your list'],[3,'You read it to the group'],[6,'The group adds what else could go'],[3,'You mark what you can stop right now']],
     'What will you drop next week without asking permission?'),
-  C('paliwo5','paliwo','The reason you leave','Imagine you leave your company in six months. Write one sentence with the real reason. Before you read it, the group guesses.',
+  C('fuel5','fuel','The reason you leave','Imagine you leave your company in six months. Write one sentence with the real reason. Before you read it, the group guesses.',
     [[2,'You write the sentence'],[3,'The group posts its guesses in the chat'],[7,'You read your sentence, we talk about the difference'],[3,'You say what can be done about this reason today']],
     'What would have to happen for this reason to go away?')
 ];
 
 const $ = id => document.getElementById(id);
-const KEY = 'poza-banka-zagrane';
+const KEY = 'out-of-the-bubble-played';
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
 const write = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} };
+
+// One-time migration from the first release, which used a different storage key and card ids.
+(() => {
+  const OLD_KEY = 'poza-banka-zagrane';
+  const OLD_SUITS = { droga: 'path', fach: 'craft', wplyw: 'influence', maska: 'unmasked', paliwo: 'fuel' };
+  try {
+    const old = JSON.parse(localStorage.getItem(OLD_KEY));
+    if (!Array.isArray(old)) return;
+    const ids = old.map(id => String(id).replace(/^[a-z]+/, s => OLD_SUITS[s] || s));
+    write([...new Set([...read(), ...ids])].filter(id => CARDS.some(c => c.id === id)));
+    localStorage.removeItem(OLD_KEY);
+  } catch {}
+})();
 
 const state = { played: new Set(read()), card: null, vetoUsed: false, step: 0, left: 0, running: false, started: false, finished: false, last: 0 };
 let audio = null, flipTimer = null, resetTimer = null;
 
 const pool = () => CARDS.filter(c => !state.played.has(c.id));
 const fmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
-const kart = n => n === 1 ? 'card' : 'cards';
+const cardWord = n => n === 1 ? 'card' : 'cards';
 
 function cardHTML(c) {
   const s = suitOf(c.suit);
@@ -359,7 +372,7 @@ function cardHTML(c) {
 function renderCounts() {
   const n = pool().length, all = CARDS.length;
   $('count').textContent = n ? `In the deck: ${n} of ${all}. Played cards stay out until the end of the season.` : 'The deck is empty. Reshuffle it to start the next season.';
-  $('plateCount').textContent = n ? `${n} ${kart(n)} · click to draw` : 'The deck is empty';
+  $('plateCount').textContent = n ? `${n} ${cardWord(n)} · click to draw` : 'The deck is empty';
   $('draw').disabled = !n;
   $('back').disabled = !n;
 }
@@ -521,12 +534,12 @@ $('groups').addEventListener('click', e => {
 });
 
 function route() {
-  const talia = location.hash === '#deck';
-  $('viewStol').hidden = talia;
-  $('viewTalia').hidden = !talia;
-  $('viewTalia').style.display = talia ? 'grid' : '';
-  if (talia) $('tabTalia').setAttribute('aria-current', 'page'); else $('tabTalia').removeAttribute('aria-current');
-  if (!talia) $('tabStol').setAttribute('aria-current', 'page'); else $('tabStol').removeAttribute('aria-current');
+  const onDeck = location.hash === '#deck';
+  $('viewTable').hidden = onDeck;
+  $('viewDeck').hidden = !onDeck;
+  $('viewDeck').style.display = onDeck ? 'grid' : '';
+  if (onDeck) $('tabDeck').setAttribute('aria-current', 'page'); else $('tabDeck').removeAttribute('aria-current');
+  if (!onDeck) $('tabTable').setAttribute('aria-current', 'page'); else $('tabTable').removeAttribute('aria-current');
 }
 addEventListener('hashchange', route);
 
