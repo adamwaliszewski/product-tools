@@ -1,6 +1,6 @@
-# Out of the Bubble
+# Mastermind cards
 
-![Out of the Bubble: the deck on the table, with the four ground rules and a 24-card pile ready to draw](docs/preview.png)
+![Mastermind cards: the deck on the table, with the four ground rules and a 24-card pile ready to draw](docs/preview.png)
 
 A 24-card facilitation deck for mastermind groups of senior product managers. One person draws a card and becomes its subject for 15 minutes. The topics cover career, craft, influence and energy, so the group gets out of the usual talk about current problems.
 
