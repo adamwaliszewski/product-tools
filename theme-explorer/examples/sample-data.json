@@ -1,0 +1,1783 @@
+{
+  "meta": {
+    "study_title": "Why people quit a home-workout app in the first 3 months (fictional sample data)",
+    "focus": "Pain points: why paying users cancel in the first three months",
+    "scale": "severity",
+    "generated": "2 Dec 2026",
+    "source_folder": "examples/transcripts",
+    "rubric_version": "1.1"
+  },
+  "interviews": [
+    {
+      "interview_id": "I01",
+      "source_file": "I01-maya-chen.md",
+      "participant": "Maya Chen",
+      "role": "UX designer · retained, 7 months"
+    },
+    {
+      "interview_id": "I02",
+      "source_file": "I02-daniel-okafor.md",
+      "participant": "Daniel Okafor",
+      "role": "Logistics planner, father of two · churned, month 2"
+    },
+    {
+      "interview_id": "I03",
+      "source_file": "I03-sofia-marquez.md",
+      "participant": "Sofia Marquez",
+      "role": "Shift-work nurse · at risk, 3 months"
+    },
+    {
+      "interview_id": "I04",
+      "source_file": "I04-tom-becker.md",
+      "participant": "Tom Becker",
+      "role": "Office manager, old knee injury · churned, week 1"
+    },
+    {
+      "interview_id": "I05",
+      "source_file": "I05-aisha-rahman.md",
+      "participant": "Aisha Rahman",
+      "role": "Pharmacist, new mum · retained, 5 months"
+    },
+    {
+      "interview_id": "I06",
+      "source_file": "I06-lukas-novak.md",
+      "participant": "Lukas Novak",
+      "role": "Student, shared flat · churned, week 6"
+    },
+    {
+      "interview_id": "I07",
+      "source_file": "I07-grace-whitfield.md",
+      "participant": "Grace Whitfield",
+      "role": "Retired teacher · retained, 1 year"
+    },
+    {
+      "interview_id": "I08",
+      "source_file": "I08-jordan-price.md",
+      "participant": "Jordan Price",
+      "role": "Data analyst, runner · retained, 4 months"
+    },
+    {
+      "interview_id": "I09",
+      "source_file": "I09-ben-hartley.md",
+      "participant": "Ben Hartley",
+      "role": "Field sales rep, often in hotels · churned, month 3"
+    },
+    {
+      "interview_id": "I10",
+      "source_file": "I10-hana-sato.md",
+      "participant": "Hana Sato",
+      "role": "Primary school teacher · retained, 8 months"
+    },
+    {
+      "interview_id": "I11",
+      "source_file": "I11-marco-bellini.md",
+      "participant": "Marco Bellini",
+      "role": "Transport planner, type 2 diabetes · at risk, 2 months"
+    },
+    {
+      "interview_id": "I12",
+      "source_file": "I12-chloe-adeyemi.md",
+      "participant": "Chloe Adeyemi",
+      "role": "Student, shares a bedroom · churned, month 1"
+    }
+  ],
+  "themes": [
+    {
+      "label": "Plan ignores level or limits",
+      "definition": "The plan's intensity or pace doesn't match the participant's stated level or the limitations they gave in the quiz: too hard, too fast or too easy."
+    },
+    {
+      "label": "Workouts don't fit home life",
+      "definition": "Noise, space, family, flatmates, neighbours or interruptions make sessions hard to do or finish at home or on the road."
+    },
+    {
+      "label": "Missed days feel like failure",
+      "definition": "After a break, streak resets, red weekly goals or 'you missed' messages make people feel punished, and restarting from zero feels too hard."
+    },
+    {
+      "label": "Progress is invisible",
+      "definition": "The app only shows weight, photos and streaks, so people can't see whether they're getting stronger or healthier."
+    },
+    {
+      "label": "Unsure if it's safe",
+      "definition": "People can't check their form or tell whether pain or symptoms are dangerous, and the app gives no usable guidance."
+    },
+    {
+      "label": "Billing feels like a trap",
+      "definition": "Trial auto-charges, plan selection, hidden cancellation or slow refunds make people feel tricked or rushed."
+    },
+    {
+      "label": "Workouts repeat",
+      "definition": "The same sessions keep coming round, even when presented as a new level, so workouts feel stale."
+    },
+    {
+      "label": "Reminders at the wrong time",
+      "definition": "Notifications go off at bad or unsafe moments, are hard to change, or nag after a lapse."
+    },
+    {
+      "label": "Activity sync loses data",
+      "definition": "Workouts and steps from watches or other fitness apps go missing or get counted twice."
+    }
+  ],
+  "signals": [
+    {
+      "signal_id": "I01-S01",
+      "interview_id": "I01",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "02:26",
+      "quote": "To do a workout I have to push the coffee table up against the sofa and roll the mat out in front of the TV. It's a bit of a faff, it takes a minute, but it's fine, I'm used to it now."
+    },
+    {
+      "signal_id": "I01-S02",
+      "interview_id": "I01",
+      "themes": [
+        "Workouts repeat"
+      ],
+      "source_ref": "02:54",
+      "quote": "Then I opened the app and it was \"Full Body Burn\". Which, I'm pretty sure, was the third time that month. I literally know it by heart."
+    },
+    {
+      "signal_id": "I01-S03",
+      "interview_id": "I01",
+      "themes": [
+        "Workouts repeat"
+      ],
+      "source_ref": "03:20",
+      "quote": "But my brain just switches off. On Tuesday I caught myself checking Slack on my phone during the rest bits, which I never used to do in the first months."
+    },
+    {
+      "signal_id": "I01-S04",
+      "interview_id": "I01",
+      "themes": [
+        "Workouts repeat"
+      ],
+      "source_ref": "03:46",
+      "quote": "There was one day, I think the Thursday of that same week, where I opened the app, saw it was the same one again and just closed it."
+    },
+    {
+      "signal_id": "I01-S05",
+      "interview_id": "I01",
+      "themes": [
+        "Plan ignores level or limits"
+      ],
+      "source_ref": "04:44",
+      "quote": "There was one week, maybe in July, where it was all mobility and stretching for the whole week. I think it was a recovery week or whatever they call it. I didn't break a sweat once. I remember thinking \"is this it?\", but then the week after it was normal again, so I didn't really care."
+    },
+    {
+      "signal_id": "I01-S06",
+      "interview_id": "I01",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "05:42",
+      "quote": "That I'd been doing this for four months and the app's summary of my four months was \"nothing happened\". Which wasn't true! I knew I was stronger."
+    },
+    {
+      "signal_id": "I01-S07",
+      "interview_id": "I01",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "06:24",
+      "quote": "And then I went to put it in the app and there was nowhere to put it."
+    },
+    {
+      "signal_id": "I01-S08",
+      "interview_id": "I01",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "06:49",
+      "quote": "Because if the app can't tell me it's working, then what am I paying for, the videos? There's YouTube."
+    },
+    {
+      "signal_id": "I01-S09",
+      "interview_id": "I01",
+      "themes": [
+        "Activity sync loses data"
+      ],
+      "source_ref": "07:57",
+      "quote": "There was one session, a few weeks ago, where it just didn't show up in Health. I'd done the whole thing and my Move ring was way behind."
+    },
+    {
+      "signal_id": "I01-S10",
+      "interview_id": "I01",
+      "themes": [
+        "Workouts repeat"
+      ],
+      "source_ref": "09:29",
+      "quote": "I'm probably getting less out of it. And, like I said, I skipped that Thursday. That's the first time I skipped because I didn't want to, not because I was busy."
+    },
+    {
+      "signal_id": "I01-S11",
+      "interview_id": "I01",
+      "themes": [
+        "Workouts repeat"
+      ],
+      "source_ref": "09:56",
+      "quote": "When I skip because I'm bored, that's worse, because it means the thing I paid for isn't doing its job. It's like a gym where you only ever see the same three machines."
+    },
+    {
+      "signal_id": "I01-S12",
+      "interview_id": "I01",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "11:22",
+      "quote": "Sometimes, if there's a jumping one, I think about my downstairs neighbour, because it's an old building and the floors are thin, but I just do the low version."
+    },
+    {
+      "signal_id": "I01-S13",
+      "interview_id": "I01",
+      "themes": [
+        "Workouts repeat"
+      ],
+      "source_ref": "11:51",
+      "quote": "It depends a bit on whether it gets more interesting, to be honest. If it's the same Full Body Burn in March, I'll think about it."
+    },
+    {
+      "signal_id": "I02-S01",
+      "interview_id": "I02",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "03:44",
+      "quote": "About two minutes into the jumping jacks I hear the door upstairs. And then Ada's on the stairs, crying, properly crying, in her pyjamas, saying there was a monster in the ceiling."
+    },
+    {
+      "signal_id": "I02-S02",
+      "interview_id": "I02",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "04:21",
+      "quote": "I sat on the bottom stair afterwards with my phone, Marcus frozen on pause mid-jump, and I just thought, there is no time in this house where I can do this."
+    },
+    {
+      "signal_id": "I02-S03",
+      "interview_id": "I02",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "05:27",
+      "quote": "So my workouts were half a workout. I was always tiptoeing, listening for the stairs."
+    },
+    {
+      "signal_id": "I02-S04",
+      "interview_id": "I02",
+      "themes": [
+        "Plan ignores level or limits"
+      ],
+      "source_ref": "06:03",
+      "quote": "And on the Monday of week two, so a few days before the monster night, it gave me burpees. Three rounds of burpees. I didn't even know what a burpee was until Marcus showed me. I did them, because I'm stubborn, and then I couldn't walk down the stairs properly for two days."
+    },
+    {
+      "signal_id": "I02-S05",
+      "interview_id": "I02",
+      "themes": [
+        "Plan ignores level or limits"
+      ],
+      "source_ref": "06:40",
+      "quote": "So I lost half that week, basically. Not the end of the world, but it did make me wonder who the plan was for. It wasn't for a forty-one-year-old who'd been on the sofa for fifteen years."
+    },
+    {
+      "signal_id": "I02-S06",
+      "interview_id": "I02",
+      "themes": [
+        "Missed days feel like failure",
+        "Reminders at the wrong time"
+      ],
+      "source_ref": "08:32",
+      "quote": "And the morning after my streak went from thirty-four to zero, I'm lying there sweating through the sheets and my phone buzzes, and it's ExampleFit: \"Your streak is gone. Don't give up now!\" Like I'd decided to give up."
+    },
+    {
+      "signal_id": "I02-S07",
+      "interview_id": "I02",
+      "themes": [
+        "Missed days feel like failure",
+        "Reminders at the wrong time"
+      ],
+      "source_ref": "09:04",
+      "quote": "No \"get well soon\", no \"your streak is paused\". Just gone. I muted the notifications right there, in bed."
+    },
+    {
+      "signal_id": "I02-S08",
+      "interview_id": "I02",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "09:33",
+      "quote": "Every evening I'd sit down at nine and think \"I should\", and then I'd think about that zero. Starting again from nothing felt worse than not starting at all."
+    },
+    {
+      "signal_id": "I02-S09",
+      "interview_id": "I02",
+      "themes": [
+        "Reminders at the wrong time"
+      ],
+      "source_ref": "10:10",
+      "quote": "I had it set for the evening, but it went off at eight, which in our house is bath time. \"Time to move, Daniel!\" while I'm kneeling by the bath holding a wet four-year-old."
+    },
+    {
+      "signal_id": "I02-S10",
+      "interview_id": "I02",
+      "themes": [
+        "Billing feels like a trap"
+      ],
+      "source_ref": "10:48",
+      "quote": "I hadn't opened the app for a month. I'd honestly forgotten I was paying for it."
+    },
+    {
+      "signal_id": "I02-S11",
+      "interview_id": "I02",
+      "themes": [
+        "Billing feels like a trap"
+      ],
+      "source_ref": "11:18",
+      "quote": "I sat at the kitchen table for twenty minutes, tapping round in circles, getting angrier and angrier."
+    },
+    {
+      "signal_id": "I02-S12",
+      "interview_id": "I02",
+      "themes": [
+        "Billing feels like a trap"
+      ],
+      "source_ref": "11:55",
+      "quote": "And it's in the App Store settings, under my Apple account, not in the app at all."
+    },
+    {
+      "signal_id": "I02-S13",
+      "interview_id": "I02",
+      "themes": [
+        "Billing feels like a trap"
+      ],
+      "source_ref": "12:27",
+      "quote": "Like they'd hidden it on purpose. Maybe they didn't, I don't know. But that's how it felt."
+    },
+    {
+      "signal_id": "I02-S14",
+      "interview_id": "I02",
+      "themes": [
+        "Billing feels like a trap"
+      ],
+      "source_ref": "12:27",
+      "quote": "But I left a one-star review that night. First review I've ever written. I said the workouts were fine and the cancelling was a disgrace."
+    },
+    {
+      "signal_id": "I02-S15",
+      "interview_id": "I02",
+      "themes": [],
+      "unmapped": true,
+      "source_ref": "13:39",
+      "quote": "That's what I really wanted, a workout I could do live with my brother over video."
+    },
+    {
+      "signal_id": "I02-S16",
+      "interview_id": "I02",
+      "themes": [
+        "Missed days feel like failure",
+        "Billing feels like a trap"
+      ],
+      "source_ref": "14:42",
+      "quote": "The thing that actually killed it was that message on that morning. And then the cancelling made sure I wasn't coming back."
+    },
+    {
+      "signal_id": "I02-S17",
+      "interview_id": "I02",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "15:18",
+      "quote": "It felt like the whole thing was made for someone with a spare room and no kids."
+    },
+    {
+      "signal_id": "I03-S01",
+      "interview_id": "I03",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "04:37",
+      "quote": "But even then there were bits where it was \"OK, now skater hops\" and there was no quiet swap, so I just skipped every jump."
+    },
+    {
+      "signal_id": "I03-S02",
+      "interview_id": "I03",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "05:14",
+      "quote": "A bit pointless, honestly. Twenty minutes, and probably eight of it was me standing still, waiting."
+    },
+    {
+      "signal_id": "I03-S03",
+      "interview_id": "I03",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "05:14",
+      "quote": "It's not the app's fault my flat's tiny, but I feel like I'm doing the watered-down version most of the time."
+    },
+    {
+      "signal_id": "I03-S04",
+      "interview_id": "I03",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "07:10",
+      "quote": "I opened the app to see if it could tell me anything else, and it's the weight graph, flat line, and the streak, and that's it."
+    },
+    {
+      "signal_id": "I03-S05",
+      "interview_id": "I03",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "07:46",
+      "quote": "Two months of effort and the only number I had was the one that hadn't moved."
+    },
+    {
+      "signal_id": "I03-S06",
+      "interview_id": "I03",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "08:17",
+      "quote": "That evening I was on the sofa with the App Store open on the subscription screen, my thumb kind of hovering over cancel. I really nearly did it."
+    },
+    {
+      "signal_id": "I03-S07",
+      "interview_id": "I03",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "09:26",
+      "quote": "On the Saturday, when I finally surfaced, I opened it and the weekly goal was red. Zero out of three, red. And the streak, I'd had seven weeks in a row of hitting my goal, gone. Back to nothing."
+    },
+    {
+      "signal_id": "I03-S08",
+      "interview_id": "I03",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "09:26",
+      "quote": "It felt like I'd failed at one more thing. That's exactly what I thought. One more thing."
+    },
+    {
+      "signal_id": "I03-S09",
+      "interview_id": "I03",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "10:43",
+      "quote": "I didn't open it for over a week. Partly because I was tired, and partly because I didn't want to see the red again."
+    },
+    {
+      "signal_id": "I03-S10",
+      "interview_id": "I03",
+      "themes": [
+        "Reminders at the wrong time"
+      ],
+      "source_ref": "11:27",
+      "quote": "And my phone buzzes in my scrubs pocket, loud, and the screen lights up through the fabric: \"Time to move, Sofia!\""
+    },
+    {
+      "signal_id": "I03-S11",
+      "interview_id": "I03",
+      "themes": [
+        "Reminders at the wrong time"
+      ],
+      "source_ref": "12:06",
+      "quote": "But it took me ages to find the setting, and it did make me think, does this app know anything about me at all?"
+    },
+    {
+      "signal_id": "I03-S12",
+      "interview_id": "I03",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "12:49",
+      "quote": "If the week has four nights in it, I've failed it before it starts. That's quite a thing to feel about an exercise app."
+    },
+    {
+      "signal_id": "I03-S13",
+      "interview_id": "I03",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "15:32",
+      "quote": "But every time I miss a week because of nights, it's like starting from zero and being told off for it."
+    },
+    {
+      "signal_id": "I04-S01",
+      "interview_id": "I04",
+      "themes": [
+        "Plan ignores level or limits",
+        "Unsure if it's safe"
+      ],
+      "source_ref": "04:57",
+      "quote": "I'd ticked \"knee issue\" in the quiz, and on day four it had me doing jump squats and skater hops, and because the video's filmed straight from the front I couldn't tell whether my knee was going past my toes or caving in or what it was doing, which is exactly the thing my physio drilled into me to watch."
+    },
+    {
+      "signal_id": "I04-S02",
+      "interview_id": "I04",
+      "themes": [
+        "Unsure if it's safe"
+      ],
+      "source_ref": "06:00",
+      "quote": "The instructor said \"keep your knees soft\" and \"nice and controlled\", which, fine, but I had no idea whether I was doing it right."
+    },
+    {
+      "signal_id": "I04-S03",
+      "interview_id": "I04",
+      "themes": [
+        "Unsure if it's safe"
+      ],
+      "source_ref": "06:38",
+      "quote": "I honestly lay in bed that Wednesday night going through it. What if I've torn it again?"
+    },
+    {
+      "signal_id": "I04-S04",
+      "interview_id": "I04",
+      "themes": [
+        "Plan ignores level or limits"
+      ],
+      "source_ref": "07:31",
+      "quote": "And let down, because I'd done the one thing I was supposed to do. I'd told it about the knee."
+    },
+    {
+      "signal_id": "I04-S05",
+      "interview_id": "I04",
+      "themes": [
+        "Unsure if it's safe"
+      ],
+      "source_ref": "08:28",
+      "quote": "So the answer was basically \"don't use the app\". It didn't tell me anything about how to do the move safely, or what to do instead."
+    },
+    {
+      "signal_id": "I04-S06",
+      "interview_id": "I04",
+      "themes": [
+        "Plan ignores level or limits"
+      ],
+      "source_ref": "10:08",
+      "quote": "I sat there on the sofa looking at that tick and at the jump squats on the same screen, more or less. I couldn't find anywhere to say \"and I mean it\"."
+    },
+    {
+      "signal_id": "I04-S07",
+      "interview_id": "I04",
+      "themes": [
+        "Plan ignores level or limits",
+        "Unsure if it's safe"
+      ],
+      "source_ref": "10:44",
+      "quote": "That was the moment I thought, this isn't for me. It's not that it was too hard. It was that it didn't seem to be listening, and I couldn't see whether I was doing myself damage."
+    },
+    {
+      "signal_id": "I04-S08",
+      "interview_id": "I04",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "11:11",
+      "quote": "I never got far enough to see whether anything changed, really."
+    },
+    {
+      "signal_id": "I04-S09",
+      "interview_id": "I04",
+      "themes": [
+        "Billing feels like a trap"
+      ],
+      "source_ref": "11:38",
+      "quote": "Then on the Saturday morning I got an email, \"Welcome to ExampleFit Monthly\", fourteen ninety-nine. Day seven. It had gone out. I hadn't decided anything."
+    },
+    {
+      "signal_id": "I04-S10",
+      "interview_id": "I04",
+      "themes": [
+        "Billing feels like a trap"
+      ],
+      "source_ref": "12:12",
+      "quote": "I wanted to make a decision, and the decision got made for me. That's what annoyed me. Not the money as such. Being rushed."
+    },
+    {
+      "signal_id": "I05-S01",
+      "interview_id": "I05",
+      "themes": [
+        "Unsure if it's safe"
+      ],
+      "source_ref": "03:20",
+      "quote": "And I just went cold. Because I'd done them. Several times by then, every core day."
+    },
+    {
+      "signal_id": "I05-S02",
+      "interview_id": "I05",
+      "themes": [
+        "Plan ignores level or limits"
+      ],
+      "source_ref": "03:48",
+      "quote": "I'd ticked the box. That box was the whole reason I chose this app over the others, and it gave me exactly the exercises the mum group said to avoid."
+    },
+    {
+      "signal_id": "I05-S03",
+      "interview_id": "I05",
+      "themes": [
+        "Unsure if it's safe"
+      ],
+      "source_ref": "04:19",
+      "quote": "And I was a bit worried about my pelvic floor as well, because I'd had a little leak once when I did the jumping version of something, which nobody tells you about. So I booked a women's health physio."
+    },
+    {
+      "signal_id": "I05-S04",
+      "interview_id": "I05",
+      "themes": [
+        "Plan ignores level or limits"
+      ],
+      "source_ref": "05:05",
+      "quote": "I did go into settings and switch \"postpartum\" off and on again, in case it hadn't saved, and the next week there were still planks. So I stopped trusting it on that."
+    },
+    {
+      "signal_id": "I05-S05",
+      "interview_id": "I05",
+      "themes": [
+        "Plan ignores level or limits"
+      ],
+      "source_ref": "05:39",
+      "quote": "But I came quite close to switching. If I'd been on monthly, I'm honestly not sure I'd still be here."
+    },
+    {
+      "signal_id": "I05-S06",
+      "interview_id": "I05",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "06:40",
+      "quote": "I go to pause, and the pause button is this tiny thing in the corner that only appears if you tap the screen first."
+    },
+    {
+      "signal_id": "I05-S07",
+      "interview_id": "I05",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "07:15",
+      "quote": "And I couldn't find where I'd stopped. There's a bar at the bottom you can drag, but it doesn't show which exercise is where, so I was dragging it back and forth looking for the lunges."
+    },
+    {
+      "signal_id": "I05-S08",
+      "interview_id": "I05",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "07:54",
+      "quote": "It's not the app's fault he wakes up, obviously. But it's an app for doing at home, and home has babies in it."
+    },
+    {
+      "signal_id": "I05-S09",
+      "interview_id": "I05",
+      "themes": [],
+      "unmapped": true,
+      "source_ref": "08:23",
+      "quote": "I'd really love a dark mode, just for my eyes at that hour."
+    },
+    {
+      "signal_id": "I05-S10",
+      "interview_id": "I05",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "08:54",
+      "quote": "Then on the seventh day he had a good night, I got up at five, opened the app, and there was a big banner: \"You missed 6 days.\" With the streak gone grey underneath."
+    },
+    {
+      "signal_id": "I05-S11",
+      "interview_id": "I05",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "09:23",
+      "quote": "But it felt like it was telling me off. And you already have so much guilt as a new mum, about everything."
+    },
+    {
+      "signal_id": "I05-S12",
+      "interview_id": "I05",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "10:43",
+      "quote": "I felt worse. I'd actually been feeling quite good that month, and then I looked at the two pictures and I honestly couldn't see any difference."
+    },
+    {
+      "signal_id": "I05-S13",
+      "interview_id": "I05",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "11:05",
+      "quote": "But the app doesn't know about any of that. It's got the photos and the weight, and those are the two things that make a new mum feel rubbish. There's nowhere that says \"you're stronger than you were\"."
+    },
+    {
+      "signal_id": "I05-S14",
+      "interview_id": "I05",
+      "themes": [
+        "Plan ignores level or limits"
+      ],
+      "source_ref": "12:12",
+      "quote": "Which, fine, but I'd told the quiz I'd had a baby, that was supposed to be its job."
+    },
+    {
+      "signal_id": "I05-S15",
+      "interview_id": "I05",
+      "themes": [
+        "Unsure if it's safe"
+      ],
+      "source_ref": "13:13",
+      "quote": "And I still have a little worry in the back of my head every time I do a squat, is my tummy doing the right thing, am I pushing down on my pelvic floor."
+    },
+    {
+      "signal_id": "I05-S16",
+      "interview_id": "I05",
+      "themes": [
+        "Plan ignores level or limits"
+      ],
+      "source_ref": "13:52",
+      "quote": "Five months in and I'm still working around it. I told it the single most important thing about my body right now and it just… didn't listen."
+    },
+    {
+      "signal_id": "I06-S01",
+      "interview_id": "I06",
+      "themes": [
+        "Billing feels like a trap"
+      ],
+      "source_ref": "03:51",
+      "quote": "I've replayed that screen in my head a hundred times. I think annual was already selected, the big green box, and monthly was the small grey one underneath, and maybe my tap didn't register, I don't know."
+    },
+    {
+      "signal_id": "I06-S02",
+      "interview_id": "I06",
+      "themes": [
+        "Billing feels like a trap"
+      ],
+      "source_ref": "04:19",
+      "quote": "About a day later: rejected. Standard email, no real reason. So then I wrote to ExampleFit support through the help page in the app. And then nothing. Nothing for nine days."
+    },
+    {
+      "signal_id": "I06-S03",
+      "interview_id": "I06",
+      "themes": [
+        "Billing feels like a trap"
+      ],
+      "source_ref": "05:21",
+      "quote": "Like I'd been tricked. Honestly. Like the whole screen was designed so people like me tap the wrong thing."
+    },
+    {
+      "signal_id": "I06-S04",
+      "interview_id": "I06",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "06:42",
+      "quote": "It's the neighbour from downstairs. Older guy, in a dressing gown. He says his lampshade is swinging."
+    },
+    {
+      "signal_id": "I06-S05",
+      "interview_id": "I06",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "07:07",
+      "quote": "Something like, \"I have received a complaint about noise from your flat in the evenings. Please be considerate. Repeated complaints may affect your tenancy.\" And everyone knew it was me."
+    },
+    {
+      "signal_id": "I06-S06",
+      "interview_id": "I06",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "08:17",
+      "quote": "So the idea that a workout app could get me kicked out, that was a real fear. I was actually stressed about it for a week."
+    },
+    {
+      "signal_id": "I06-S07",
+      "interview_id": "I06",
+      "themes": [
+        "Plan ignores level or limits"
+      ],
+      "source_ref": "08:50",
+      "quote": "I wasn't sweating. I'd finish and think, did I even work out?"
+    },
+    {
+      "signal_id": "I06-S08",
+      "interview_id": "I06",
+      "themes": [
+        "Plan ignores level or limits",
+        "Billing feels like a trap"
+      ],
+      "source_ref": "09:20",
+      "quote": "I paid for a whole year of something that was too easy. Sixty euros for stretching I could get on YouTube for free."
+    },
+    {
+      "signal_id": "I06-S09",
+      "interview_id": "I06",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "10:47",
+      "quote": "Honestly, the neighbour thing ruined the app for me more than anything except the money."
+    },
+    {
+      "signal_id": "I06-S10",
+      "interview_id": "I06",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "11:19",
+      "quote": "And I just stopped opening it. Not a big decision, I just didn't."
+    },
+    {
+      "signal_id": "I06-S11",
+      "interview_id": "I06",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "12:58",
+      "quote": "But mostly, once I'd had that week off, getting back in felt like starting from zero, and I didn't have the energy for starting from zero."
+    },
+    {
+      "signal_id": "I06-S12",
+      "interview_id": "I06",
+      "themes": [
+        "Billing feels like a trap"
+      ],
+      "source_ref": "14:34",
+      "quote": "Nine days with no answer, after you've just taken sixty euros from a student."
+    },
+    {
+      "signal_id": "I07-S01",
+      "interview_id": "I07",
+      "themes": [
+        "Plan ignores level or limits"
+      ],
+      "source_ref": "03:49",
+      "quote": "And by the time I'm actually lying there, the young woman on the screen has done the first leg raise and moved on to something else. I'm always two moves behind. Always."
+    },
+    {
+      "signal_id": "I07-S02",
+      "interview_id": "I07",
+      "themes": [
+        "Unsure if it's safe"
+      ],
+      "source_ref": "04:22",
+      "quote": "I can hear her, \"and lift, and hold\", but I don't know what she's lifting."
+    },
+    {
+      "signal_id": "I07-S03",
+      "interview_id": "I07",
+      "themes": [
+        "Unsure if it's safe"
+      ],
+      "source_ref": "04:54",
+      "quote": "I had a twinge in my lower back on Monday afternoon and I did wonder whether that was the bridge done wrong."
+    },
+    {
+      "signal_id": "I07-S04",
+      "interview_id": "I07",
+      "themes": [
+        "Unsure if it's safe"
+      ],
+      "source_ref": "05:33",
+      "quote": "So mostly I just listen and guess, and hope I'm not doing myself a mischief."
+    },
+    {
+      "signal_id": "I07-S05",
+      "interview_id": "I07",
+      "themes": [
+        "Unsure if it's safe"
+      ],
+      "source_ref": "06:03",
+      "quote": "I'd rather not be the one who did her back in following a phone."
+    },
+    {
+      "signal_id": "I07-S06",
+      "interview_id": "I07",
+      "themes": [
+        "Plan ignores level or limits"
+      ],
+      "source_ref": "06:43",
+      "quote": "I'm a beginner who is sixty-three, not a beginner who is twenty-five, and I don't think the plan knows the difference."
+    },
+    {
+      "signal_id": "I07-S07",
+      "interview_id": "I07",
+      "themes": [
+        "Plan ignores level or limits"
+      ],
+      "source_ref": "07:22",
+      "quote": "I was still getting up from the first lot when she was going down for the second."
+    },
+    {
+      "signal_id": "I07-S08",
+      "interview_id": "I07",
+      "themes": [
+        "Unsure if it's safe"
+      ],
+      "source_ref": "08:25",
+      "quote": "There was one in October, a twist lying on your side, and I did it with the wrong leg on top for the whole thing."
+    },
+    {
+      "signal_id": "I07-S09",
+      "interview_id": "I07",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "09:07",
+      "quote": "And then I sat there with my tea and thought: well, am I any stronger? What have I actually got to show for it?"
+    },
+    {
+      "signal_id": "I07-S10",
+      "interview_id": "I07",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "09:34",
+      "quote": "There was nothing saying \"a year ago you could do this, and now you can do that\"."
+    },
+    {
+      "signal_id": "I07-S11",
+      "interview_id": "I07",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "11:28",
+      "quote": "But I did think, sitting there with my pen, I've been paying for an app for a year and I'm keeping my records in a notebook like it's 1985."
+    },
+    {
+      "signal_id": "I07-S12",
+      "interview_id": "I07",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "12:04",
+      "quote": "It made me wonder, for a day or two, whether I'd just been going through the motions for a year."
+    },
+    {
+      "signal_id": "I07-S13",
+      "interview_id": "I07",
+      "themes": [
+        "Workouts repeat"
+      ],
+      "source_ref": "12:50",
+      "quote": "There's one with the shoulder rolls I'm sure I've done twenty times by now. That's not really a complaint, I quite like knowing what's coming."
+    },
+    {
+      "signal_id": "I08-S01",
+      "interview_id": "I08",
+      "themes": [
+        "Activity sync loses data"
+      ],
+      "source_ref": "03:39",
+      "quote": "And my weekly goal said \"failed\". In red. Four of five. And I just stood there, still sweating, thinking, no, that's wrong. The goal is five activities a week, runs and strength combined, and I'd done six. The long run from that morning wasn't there."
+    },
+    {
+      "signal_id": "I08-S02",
+      "interview_id": "I08",
+      "themes": [
+        "Activity sync loses data"
+      ],
+      "source_ref": "04:14",
+      "quote": "But it's at least the fourth time something like this has happened, and every time it's the same feeling, like, why am I even logging this?"
+    },
+    {
+      "signal_id": "I08-S03",
+      "interview_id": "I08",
+      "themes": [
+        "Activity sync loses data"
+      ],
+      "source_ref": "04:48",
+      "quote": "Twelve runs, gone, as far as ExampleFit was concerned."
+    },
+    {
+      "signal_id": "I08-S04",
+      "interview_id": "I08",
+      "themes": [
+        "Activity sync loses data"
+      ],
+      "source_ref": "05:28",
+      "quote": "I emailed support and got a reply about four days later with a help article that told me to disconnect and reconnect the Garmin."
+    },
+    {
+      "signal_id": "I08-S05",
+      "interview_id": "I08",
+      "themes": [
+        "Activity sync loses data"
+      ],
+      "source_ref": "06:40",
+      "quote": "If the data's wrong, what's the point of the data?"
+    },
+    {
+      "signal_id": "I08-S06",
+      "interview_id": "I08",
+      "themes": [
+        "Activity sync loses data"
+      ],
+      "source_ref": "07:17",
+      "quote": "I nearly cancelled. Genuinely."
+    },
+    {
+      "signal_id": "I08-S07",
+      "interview_id": "I08",
+      "themes": [
+        "Activity sync loses data"
+      ],
+      "source_ref": "08:04",
+      "quote": "But I now screenshot my Garmin week every Sunday night, so I've got my own record, which is ridiculous."
+    },
+    {
+      "signal_id": "I08-S08",
+      "interview_id": "I08",
+      "themes": [
+        "Workouts repeat"
+      ],
+      "source_ref": "08:33",
+      "quote": "one evening I was looking at the list and realised I'd done the Runner's Strength circuit eleven times. Eleven."
+    },
+    {
+      "signal_id": "I08-S09",
+      "interview_id": "I08",
+      "themes": [
+        "Workouts repeat"
+      ],
+      "source_ref": "09:04",
+      "quote": "And it isn't, it's the same session on rotation. It didn't make me want to stop, it's still a decent session for runners, but it lost the plan feeling."
+    },
+    {
+      "signal_id": "I08-S10",
+      "interview_id": "I08",
+      "themes": [],
+      "unmapped": true,
+      "source_ref": "09:40",
+      "quote": "I'd love the Spotify controls inside the workout player, just a little skip button at the bottom."
+    },
+    {
+      "signal_id": "I08-S11",
+      "interview_id": "I08",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "10:21",
+      "quote": "The calf feeling fine is good, but that's an absence of a problem, not a sign I'm getting stronger."
+    },
+    {
+      "signal_id": "I08-S12",
+      "interview_id": "I08",
+      "themes": [
+        "Plan ignores level or limits",
+        "Progress is invisible"
+      ],
+      "source_ref": "10:57",
+      "quote": "I bought a pair of twelve-kilo dumbbells in August because the bodyweight split squats were getting easy, and there's no option to add weights in the app, so I just hold them and it doesn't know."
+    },
+    {
+      "signal_id": "I08-S13",
+      "interview_id": "I08",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "11:33",
+      "quote": "But none of that came from ExampleFit."
+    },
+    {
+      "signal_id": "I08-S14",
+      "interview_id": "I08",
+      "themes": [
+        "Activity sync loses data"
+      ],
+      "source_ref": "14:05",
+      "quote": "I haven't gone annual, and the reason I haven't gone annual is purely the sync thing."
+    },
+    {
+      "signal_id": "I08-S15",
+      "interview_id": "I08",
+      "themes": [
+        "Activity sync loses data"
+      ],
+      "source_ref": "14:40",
+      "quote": "If Sunday happens again, I think that's it."
+    },
+    {
+      "signal_id": "I09-S01",
+      "interview_id": "I09",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "03:32",
+      "quote": "About twenty seconds in there's this bang, bang, bang from below."
+    },
+    {
+      "signal_id": "I09-S02",
+      "interview_id": "I09",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "03:59",
+      "quote": "It didn't really feel like a workout after that, if I'm honest. I was sort of whispering through it."
+    },
+    {
+      "signal_id": "I09-S03",
+      "interview_id": "I09",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "04:30",
+      "quote": "And from then on I always asked for a ground floor room when I checked in."
+    },
+    {
+      "signal_id": "I09-S04",
+      "interview_id": "I09",
+      "themes": [
+        "Workouts repeat"
+      ],
+      "source_ref": "05:17",
+      "quote": "And after that, honestly, I just did those three, round and round. Bit samey, but they did the job."
+    },
+    {
+      "signal_id": "I09-S05",
+      "interview_id": "I09",
+      "themes": [
+        "Reminders at the wrong time"
+      ],
+      "source_ref": "06:04",
+      "quote": "And while I'm looking at that, the car in front brakes, and I had to stamp on mine. Didn't hit anything. But that genuinely scared me."
+    },
+    {
+      "signal_id": "I09-S06",
+      "interview_id": "I09",
+      "themes": [
+        "Reminders at the wrong time"
+      ],
+      "source_ref": "06:57",
+      "quote": "Should have been a ten-second job and it took a quarter of an hour in a service station car park in the rain."
+    },
+    {
+      "signal_id": "I09-S07",
+      "interview_id": "I09",
+      "themes": [
+        "Reminders at the wrong time"
+      ],
+      "source_ref": "07:34",
+      "quote": "That's not an annoying notification any more, that's dangerous."
+    },
+    {
+      "signal_id": "I09-S08",
+      "interview_id": "I09",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "08:52",
+      "quote": "And I remember saying out loud to my wife, \"every Friday the app tells me I've failed\"."
+    },
+    {
+      "signal_id": "I09-S09",
+      "interview_id": "I09",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "09:35",
+      "quote": "I opened it to do a workout and it told me off. So I closed it."
+    },
+    {
+      "signal_id": "I09-S10",
+      "interview_id": "I09",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "10:09",
+      "quote": "Seven weeks, gone, for two bad weeks. So I didn't."
+    },
+    {
+      "signal_id": "I09-S11",
+      "interview_id": "I09",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "12:00",
+      "quote": "But it's all or nothing in there, isn't it, five out of five or you've failed."
+    },
+    {
+      "signal_id": "I09-S12",
+      "interview_id": "I09",
+      "themes": [
+        "Reminders at the wrong time"
+      ],
+      "source_ref": "13:12",
+      "quote": "It's just that my life isn't at home four nights a week, and the app didn't seem to know that, even though I'd told it \"hotel room\" in the quiz."
+    },
+    {
+      "signal_id": "I10-S01",
+      "interview_id": "I10",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "03:07",
+      "quote": "I weigh myself every Monday morning before school and put it into the app, and the little graph, which had been going down so nicely, just went flat. A flat line."
+    },
+    {
+      "signal_id": "I10-S02",
+      "interview_id": "I10",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "03:47",
+      "quote": "And I stood in the bathroom thinking, eight weeks of five workouts a week, forty workouts, and this is what it says about me. Nothing happened."
+    },
+    {
+      "signal_id": "I10-S03",
+      "interview_id": "I10",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "04:25",
+      "quote": "And the only thing the app could show me was my weight. There's nothing else in there."
+    },
+    {
+      "signal_id": "I10-S04",
+      "interview_id": "I10",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "05:34",
+      "quote": "I went to put it in the app, and there's nowhere to put it."
+    },
+    {
+      "signal_id": "I10-S05",
+      "interview_id": "I10",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "06:15",
+      "quote": "But none of that's in the app. The app only knows the line."
+    },
+    {
+      "signal_id": "I10-S06",
+      "interview_id": "I10",
+      "themes": [
+        "Workouts repeat"
+      ],
+      "source_ref": "07:36",
+      "quote": "Same moves, same order, same instructor."
+    },
+    {
+      "signal_id": "I10-S07",
+      "interview_id": "I10",
+      "themes": [
+        "Workouts repeat"
+      ],
+      "source_ref": "08:19",
+      "quote": "Because the confetti said \"level up\", and I'm a teacher, and if I gave my class the same worksheet with bigger numbers on it, I wouldn't call it the next level."
+    },
+    {
+      "signal_id": "I10-S08",
+      "interview_id": "I10",
+      "themes": [
+        "Workouts repeat"
+      ],
+      "source_ref": "09:22",
+      "quote": "So I've basically written my own week now. Which I'm happy to do, I'm a planner, but it's not why I'm paying for a plan."
+    },
+    {
+      "signal_id": "I10-S09",
+      "interview_id": "I10",
+      "themes": [
+        "Activity sync loses data"
+      ],
+      "source_ref": "10:27",
+      "quote": "I've got it linked to Google Fit, and since my phone had an update, sometime in October, it counts my steps twice."
+    },
+    {
+      "signal_id": "I10-S10",
+      "interview_id": "I10",
+      "themes": [],
+      "unmapped": true,
+      "source_ref": "11:00",
+      "quote": "I'd honestly love vegetarian meal ideas in there."
+    },
+    {
+      "signal_id": "I10-S11",
+      "interview_id": "I10",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "12:01",
+      "quote": "That's not my story. My story's much better than the line."
+    },
+    {
+      "signal_id": "I11-S01",
+      "interview_id": "I11",
+      "themes": [
+        "Plan ignores level or limits"
+      ],
+      "source_ref": "05:08",
+      "quote": "But I thought, OK, it's in my plan, my plan is low impact, the app knows about me, I wrote it in the box."
+    },
+    {
+      "signal_id": "I11-S02",
+      "interview_id": "I11",
+      "themes": [
+        "Unsure if it's safe"
+      ],
+      "source_ref": "05:41",
+      "quote": "After the second round, maybe at minute ten or eleven, my heart was pounding. Really pounding, I could feel it here, in my neck, in my ears. And then I felt dizzy."
+    },
+    {
+      "signal_id": "I11-S03",
+      "interview_id": "I11",
+      "themes": [
+        "Plan ignores level or limits",
+        "Unsure if it's safe"
+      ],
+      "source_ref": "07:02",
+      "quote": "My plan said \"low impact\", I had told it I am a beginner with diabetes, and then it gives me a HIIT day, and there I am on the sofa with my heart going like a drum and my head spinning, and I have absolutely no idea: is this normal, is this simply what exercise feels like when you are unfit, or is this dangerous and I should call somebody?"
+    },
+    {
+      "signal_id": "I11-S04",
+      "interview_id": "I11",
+      "themes": [
+        "Unsure if it's safe"
+      ],
+      "source_ref": "08:35",
+      "quote": "In the app I found nothing. No \"if you feel dizzy, stop and sit down\". No \"your heart should be about this fast\"."
+    },
+    {
+      "signal_id": "I11-S05",
+      "interview_id": "I11",
+      "themes": [
+        "Plan ignores level or limits"
+      ],
+      "source_ref": "10:18",
+      "quote": "Maybe the box is only decoration."
+    },
+    {
+      "signal_id": "I11-S06",
+      "interview_id": "I11",
+      "themes": [
+        "Plan ignores level or limits"
+      ],
+      "source_ref": "10:51",
+      "quote": "A low impact plan, with HIIT in it, twice. I still don't understand this."
+    },
+    {
+      "signal_id": "I11-S07",
+      "interview_id": "I11",
+      "themes": [
+        "Unsure if it's safe"
+      ],
+      "source_ref": "12:30",
+      "quote": "And I am a bit afraid to stand up from the armchair, because I don't know what is safe for my heart and what isn't."
+    },
+    {
+      "signal_id": "I11-S08",
+      "interview_id": "I11",
+      "themes": [
+        "Progress is invisible"
+      ],
+      "source_ref": "13:44",
+      "quote": "But my blood sugar, whether all this is helping, I can't really tell."
+    },
+    {
+      "signal_id": "I11-S09",
+      "interview_id": "I11",
+      "themes": [
+        "Billing feels like a trap"
+      ],
+      "source_ref": "14:27",
+      "quote": "But I did think, hmm, fifteen euros a month, it's quite a lot for stretching."
+    },
+    {
+      "signal_id": "I12-S01",
+      "interview_id": "I12",
+      "themes": [
+        "Plan ignores level or limits"
+      ],
+      "source_ref": "02:35",
+      "quote": "Day five was suddenly a bit of a jump, like days one to four were a gentle hello and day five was \"surprise, burpees!\""
+    },
+    {
+      "signal_id": "I12-S02",
+      "interview_id": "I12",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "04:32",
+      "quote": "And then there was a bit with jumping jacks, and the whole floor's wooden, and Tola turns round and goes, \"Chloe. Oh my God. The whole desk is shaking. I'm literally doing simultaneous equations.\""
+    },
+    {
+      "signal_id": "I12-S03",
+      "interview_id": "I12",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "05:07",
+      "quote": "He walked through three times in twenty minutes."
+    },
+    {
+      "signal_id": "I12-S04",
+      "interview_id": "I12",
+      "themes": [
+        "Workouts don't fit home life"
+      ],
+      "source_ref": "05:44",
+      "quote": "It was a twenty-minute workout and it took me, like, forty, because of all the stopping, and I kept losing where I was in the video. I remember thinking, there is literally nowhere in this house that's mine."
+    },
+    {
+      "signal_id": "I12-S05",
+      "interview_id": "I12",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "07:32",
+      "quote": "And it says \"Day 1 of 30\". All the little circles empty. All of them."
+    },
+    {
+      "signal_id": "I12-S06",
+      "interview_id": "I12",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "07:56",
+      "quote": "It just put me back to the start. It felt like the app was going, \"You failed. Start again.\""
+    },
+    {
+      "signal_id": "I12-S07",
+      "interview_id": "I12",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "08:37",
+      "quote": "And that night, in bed, I deleted it."
+    },
+    {
+      "signal_id": "I12-S08",
+      "interview_id": "I12",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "09:52",
+      "quote": "The counter was the thing that kept me going, and then the counter was the thing that, like, punished me. The thing I loved most was the thing that made me quit."
+    },
+    {
+      "signal_id": "I12-S09",
+      "interview_id": "I12",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "10:33",
+      "quote": "Like, starting from one again, knowing one bad night can wipe it out. Nope."
+    },
+    {
+      "signal_id": "I12-S10",
+      "interview_id": "I12",
+      "themes": [
+        "Missed days feel like failure"
+      ],
+      "source_ref": "14:19",
+      "quote": "It wasn't the birthday that stopped me, and it wasn't even the landing. It was opening the app and seeing \"Day 1\"."
+    }
+  ],
+  "cell_scores": [
+    {
+      "interview_id": "I01",
+      "theme": "Plan ignores level or limits",
+      "score": 1,
+      "rationale": "One easy recovery week that she shrugged off once the next week went back to normal."
+    },
+    {
+      "interview_id": "I01",
+      "theme": "Workouts don't fit home life",
+      "score": 1,
+      "rationale": "Moving the coffee table and thinking of the neighbour are described as a minor faff with easy workarounds."
+    },
+    {
+      "interview_id": "I01",
+      "theme": "Progress is invisible",
+      "score": 3,
+      "rationale": "Had to run her own push-up test because the app showed nothing, and it made her question renewing, but she stayed."
+    },
+    {
+      "interview_id": "I01",
+      "theme": "Workouts repeat",
+      "score": 3,
+      "rationale": "Knows sessions by heart, effort has dropped and she skipped once out of boredom; borderline 3/5, leaning 3 because renewal is only in doubt, not decided."
+    },
+    {
+      "interview_id": "I01",
+      "theme": "Activity sync loses data",
+      "score": 1,
+      "rationale": "A single session failed to reach Apple Health; she says it happened once and isn't worried."
+    },
+    {
+      "interview_id": "I02",
+      "theme": "Plan ignores level or limits",
+      "score": 3,
+      "rationale": "Burpees in week two of a beginner plan left him sore for two days and unsure who the plan was for, but he carried on."
+    },
+    {
+      "interview_id": "I02",
+      "theme": "Workouts don't fit home life",
+      "score": 5,
+      "rationale": "Woke his daughter, tried the garage and early mornings, and concluded there was no time in the house he could exercise properly."
+    },
+    {
+      "interview_id": "I02",
+      "theme": "Missed days feel like failure",
+      "score": 5,
+      "rationale": "Losing a 34-day streak to flu, with a telling-off message, is the moment he names as what killed it; he never opened the app again."
+    },
+    {
+      "interview_id": "I02",
+      "theme": "Billing feels like a trap",
+      "score": 5,
+      "rationale": "Charged for a month he didn't use, spent 20 angry minutes failing to find cancel, felt it was hidden on purpose and left a one-star review."
+    },
+    {
+      "interview_id": "I02",
+      "theme": "Reminders at the wrong time",
+      "score": 3,
+      "rationale": "Reminders landed at bath time and the post-flu message made him mute them all; a clear problem, but the harm came from the streak loss."
+    },
+    {
+      "interview_id": "I03",
+      "theme": "Workouts don't fit home life",
+      "score": 3,
+      "rationale": "Thin walls and a flatmate on calls mean she mostly does a watered-down quiet version with long stretches of standing still."
+    },
+    {
+      "interview_id": "I03",
+      "theme": "Missed days feel like failure",
+      "score": 5,
+      "rationale": "A red week and lost streak after four night shifts made her cry, kept her away for over a week, and still make every rota week feel failed in advance."
+    },
+    {
+      "interview_id": "I03",
+      "theme": "Progress is invisible",
+      "score": 3,
+      "rationale": "On day 60 the only number she had hadn't moved and she nearly cancelled; borderline 3/5, leaning 3 because she calls it secondary and stayed."
+    },
+    {
+      "interview_id": "I03",
+      "theme": "Reminders at the wrong time",
+      "score": 3,
+      "rationale": "A 3 am reminder during a patient handover mortified her and the setting was hard to find, but a fixed time has fixed it."
+    },
+    {
+      "interview_id": "I04",
+      "theme": "Plan ignores level or limits",
+      "score": 5,
+      "rationale": "Ticked 'knee issue' yet got jump squats on day four, found no way to correct it, and quit because the app wasn't listening."
+    },
+    {
+      "interview_id": "I04",
+      "theme": "Unsure if it's safe",
+      "score": 5,
+      "rationale": "Couldn't see his knee position, felt a twinge, spent three days afraid of re-tearing his ligament and got no usable guidance; a direct reason he stopped."
+    },
+    {
+      "interview_id": "I04",
+      "theme": "Progress is invisible",
+      "score": 1,
+      "rationale": "Mentioned in passing: he didn't stay long enough to see any change."
+    },
+    {
+      "interview_id": "I04",
+      "theme": "Billing feels like a trap",
+      "score": 3,
+      "rationale": "Charged on day seven before he'd decided and had to look up how to cancel; annoyed at being rushed, not about the money."
+    },
+    {
+      "interview_id": "I05",
+      "theme": "Plan ignores level or limits",
+      "score": 5,
+      "rationale": "Chose the app for its postpartum option, still got crunches and planks, stopped trusting it, skips core days and nearly switched apps."
+    },
+    {
+      "interview_id": "I05",
+      "theme": "Workouts don't fit home life",
+      "score": 3,
+      "rationale": "Baby interruptions plus a hard-to-hit pause button and no way to resume lose her half-workouts once or twice a week."
+    },
+    {
+      "interview_id": "I05",
+      "theme": "Missed days feel like failure",
+      "score": 3,
+      "rationale": "A 'You missed 6 days' banner after teething week made her feel guilty and dread opening the app for a few days."
+    },
+    {
+      "interview_id": "I05",
+      "theme": "Progress is invisible",
+      "score": 3,
+      "rationale": "Side-by-side progress photos showed no change and made her feel worse; the app tracks nothing she can see improving."
+    },
+    {
+      "interview_id": "I05",
+      "theme": "Unsure if it's safe",
+      "score": 3,
+      "rationale": "Worried about abdominal separation and her pelvic floor, paid for a physio and still checks herself during squats; borderline 3/5, leaning 3 because she's coping."
+    },
+    {
+      "interview_id": "I06",
+      "theme": "Plan ignores level or limits",
+      "score": 3,
+      "rationale": "The no-jumping version of an intermediate plan felt like stretching and left him wondering if he'd worked out at all."
+    },
+    {
+      "interview_id": "I06",
+      "theme": "Workouts don't fit home life",
+      "score": 5,
+      "rationale": "A neighbour complaint led to a landlord warning about his tenancy; he feared losing his room and says it ruined the app for him."
+    },
+    {
+      "interview_id": "I06",
+      "theme": "Missed days feel like failure",
+      "score": 3,
+      "rationale": "After exam week, restarting felt like starting from zero and he didn't have the energy, though the app itself didn't scold him."
+    },
+    {
+      "interview_id": "I06",
+      "theme": "Billing feels like a trap",
+      "score": 5,
+      "rationale": "Charged for a year after choosing monthly, refund refused, nine days without support; he still feels tricked and leads with it when talking about the app."
+    },
+    {
+      "interview_id": "I07",
+      "theme": "Plan ignores level or limits",
+      "score": 3,
+      "rationale": "The pace leaves her 'always two moves behind', and the plan moved her up without asking; she keeps going but cuts corners."
+    },
+    {
+      "interview_id": "I07",
+      "theme": "Unsure if it's safe",
+      "score": 3,
+      "rationale": "Can't see the screen on mat moves, guesses at form and has had twinges, with a real worry about injury at her age."
+    },
+    {
+      "interview_id": "I07",
+      "theme": "Progress is invisible",
+      "score": 3,
+      "rationale": "At her one-year mark the app couldn't show whether she was stronger, so she now keeps records in a notebook and briefly wondered what it was for."
+    },
+    {
+      "interview_id": "I07",
+      "theme": "Workouts repeat",
+      "score": 1,
+      "rationale": "Notices repeats but says it's not really a complaint; she likes knowing what's coming."
+    },
+    {
+      "interview_id": "I08",
+      "theme": "Plan ignores level or limits",
+      "score": 1,
+      "rationale": "No option to add weights is called minor; he just holds the dumbbells."
+    },
+    {
+      "interview_id": "I08",
+      "theme": "Progress is invisible",
+      "score": 3,
+      "rationale": "Built his own spreadsheet because the app shows only session counts, not whether he's getting stronger."
+    },
+    {
+      "interview_id": "I08",
+      "theme": "Workouts repeat",
+      "score": 3,
+      "rationale": "Did the same circuit eleven times and it lost the plan feeling, though he says it didn't make him want to stop."
+    },
+    {
+      "interview_id": "I08",
+      "theme": "Activity sync loses data",
+      "score": 5,
+      "rationale": "Runs and a whole race week missing at least four times; screenshots his own records, keeps a rival app ready and says one more loss will end it."
+    },
+    {
+      "interview_id": "I09",
+      "theme": "Workouts don't fit home life",
+      "score": 3,
+      "rationale": "A neighbour banging on the ceiling in a hotel made him skip jumps and request ground-floor rooms, but he found three workouts that fit."
+    },
+    {
+      "interview_id": "I09",
+      "theme": "Missed days feel like failure",
+      "score": 5,
+      "rationale": "Two travel weeks wiped a seven-week streak and the red ring 'told me off'; he couldn't face rebuilding and cancelled."
+    },
+    {
+      "interview_id": "I09",
+      "theme": "Workouts repeat",
+      "score": 1,
+      "rationale": "Repeated the same three hotel-friendly workouts and wasn't fussed about variety."
+    },
+    {
+      "interview_id": "I09",
+      "theme": "Reminders at the wrong time",
+      "score": 5,
+      "rationale": "A reminder while driving on the motorway nearly caused a collision; he calls it dangerous and switched all notifications off."
+    },
+    {
+      "interview_id": "I10",
+      "theme": "Progress is invisible",
+      "score": 3,
+      "rationale": "Ten weeks of a flat weight line deflated her and she found real progress only on a forum and a tape measure; she wobbled but never considered stopping."
+    },
+    {
+      "interview_id": "I10",
+      "theme": "Workouts repeat",
+      "score": 3,
+      "rationale": "A 'level up' turned out to be the same routine made longer; she felt cheated and now plans her own week."
+    },
+    {
+      "interview_id": "I10",
+      "theme": "Activity sync loses data",
+      "score": 1,
+      "rationale": "Steps double-counted since a phone update; she ignores the number and calls it no big deal."
+    },
+    {
+      "interview_id": "I11",
+      "theme": "Plan ignores level or limits",
+      "score": 3,
+      "rationale": "A 'low impact' plan for a beginner with diabetes includes HIIT twice; he feels let down and now avoids those days."
+    },
+    {
+      "interview_id": "I11",
+      "theme": "Unsure if it's safe",
+      "score": 3,
+      "rationale": "Felt dizzy with a pounding heart and couldn't tell if it was dangerous; borderline 3/5, leaning 3 because it resolved and he still exercises daily, if cautiously."
+    },
+    {
+      "interview_id": "I11",
+      "theme": "Progress is invisible",
+      "score": 1,
+      "rationale": "Can't tell if it's helping his blood sugar, described as a small thing."
+    },
+    {
+      "interview_id": "I11",
+      "theme": "Billing feels like a trap",
+      "score": 1,
+      "rationale": "Questions the price for stretching only, explicitly not angry about it."
+    },
+    {
+      "interview_id": "I12",
+      "theme": "Plan ignores level or limits",
+      "score": 1,
+      "rationale": "A jump in intensity on day five left her 'mostly just offended'; the step-back version was fine."
+    },
+    {
+      "interview_id": "I12",
+      "theme": "Workouts don't fit home life",
+      "score": 3,
+      "rationale": "Shared bedroom and a busy landing doubled workout time and embarrassed her, though she built a workable system."
+    },
+    {
+      "interview_id": "I12",
+      "theme": "Missed days feel like failure",
+      "score": 5,
+      "rationale": "Missing one day reset her 30-day challenge to Day 1; she deleted the app that night and names that screen as the sole reason she quit."
+    }
+  ]
+}

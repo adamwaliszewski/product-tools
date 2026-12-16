@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="generator" content="Theme Explorer by Adam Waliszewski (adamwaliszewski.com)" />
+<meta name="author" content="Adam Waliszewski" />
+<title>Theme Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+
+  /* ======================================================================
+     DESIGN — "Hairline". The 1/3/5 cell score is shown as a heatmap:
+     filled cells on a pastel blue ramp, darker = higher score.
+     Fixed template: do not rewrite this file to fit one dataset. If the
+     design needs to change, change it here and rebuild every report.
+     ====================================================================== */
+  :root {
+    --ink:      #121212;
+    --ink-2:    #5C5C5C;
+    --ink-3:    #767676;
+    --line:     #ECECEC;
+    --line-2:   #E4E4E4;
+    --line-3:   #E6E6E6;
+    --line-4:   #E0E0E0;
+    --surface:  #FFFFFF;
+    --row-hover:#FAFAFA;
+    --row-sel:  #F4F4F4;
+    --chip-bg:  #F2F2F2;
+    --empty-dot:#D9D9D9;
+    --tip-bg:   #121212;
+    --tip-title:#BDBDBD;
+    --tip-who:  #D4D4D4;
+    --tip-hint: #A8A8A8;
+    --scrim:    rgba(255, 255, 255, 0.72);
+
+    /* Severity heatmap — pastel blue ramp */
+    --dot-1: #CFE3F7;
+    --dot-3: #8FBFEA;
+    --dot-5: #4A90D9;
+    --dot-sel-ring: #121212;
+
+    --font:      'Geist', system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+  body.drawer-open { overflow: hidden; }
+  h1, h2, p, blockquote { margin: 0; }
+  button { font: inherit; color: inherit; letter-spacing: inherit; }
+  button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .page { max-width: min(1680px, calc(100vw - 64px)); margin: 0 auto; padding: 72px 56px 64px; }
+
+  /* ======================================================================
+     HEADER
+     ====================================================================== */
+  .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .topbar h1 { margin: 14px 0 0; font-size: 40px; line-height: 1.1; font-weight: 400; letter-spacing: -0.025em; }
+  .focus-line { margin: 12px 0 0; max-width: 720px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .meta-block { font-family: var(--font-mono); font-size: 12px; line-height: 1.8; color: var(--ink-2); text-align: right; }
+
+  /* ======================================================================
+     MATRIX
+     ====================================================================== */
+  .matrix-wrap { margin-top: 64px; overflow-x: auto; padding-bottom: 4px; }
+  .matrix-inner { min-width: 980px; }
+
+  .matrix-head {
+    display: grid; align-items: end; padding-bottom: 14px; border-bottom: 1px solid var(--ink);
+  }
+  .col-label { padding-left: 4px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .col-score-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .col-person { text-align: center; }
+  .col-person .person-name { font-size: 12.5px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .col-person .person-id { margin-top: 3px; font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); }
+
+  .matrix-row { display: grid; align-items: center; min-height: 68px; border-bottom: 1px solid var(--line); transition: background-color .2s ease; }
+  .matrix-row:hover { background: var(--row-hover); }
+  .matrix-row.is-sel { background: var(--row-sel); }
+
+  .rl { display: flex; align-items: baseline; gap: 16px; height: 100%; padding: 22px 4px 0; margin: 0; background: none; border: 0; cursor: pointer; text-align: left; }
+  .rl:hover .rl-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .rank { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+  .rl-t { font-size: 17px; letter-spacing: -0.01em; }
+
+  .score-btn { display: flex; align-items: center; gap: 14px; height: 100%; padding: 0; margin: 0; background: none; border: 0; cursor: pointer; }
+  .score-num { width: 26px; text-align: right; font-family: var(--font-mono); font-size: 18px; font-variant-numeric: tabular-nums; }
+  .score-track { position: relative; display: block; width: 64px; height: 2px; background: var(--line); }
+  .score-fill { position: absolute; left: 0; top: 0; bottom: 0; display: block; background: var(--ink); }
+
+  .cell { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 68px; padding: 3px; margin: 0; background: none; border: 0; cursor: pointer; }
+  .cell:hover, .cell:focus-visible { z-index: 5; }
+  .heat { display: block; width: 100%; height: 100%; border-radius: 4px; transition: filter .2s ease; }
+  .cell:hover .heat { filter: brightness(.92); }
+  .dot { display: block; flex: none; border-radius: 4px; }
+  .cell-empty { display: flex; align-items: center; justify-content: center; height: 68px; }
+  .empty-dot { display: block; width: 3px; height: 3px; border-radius: 50%; background: var(--empty-dot); }
+
+  .tip {
+    position: absolute; display: block; width: 236px; padding: 14px 16px 13px;
+    background: var(--tip-bg); color: var(--surface); border-radius: 10px; text-align: left;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+    opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s ease;
+  }
+  .cell:hover .tip, .cell:focus-visible .tip { opacity: 1; visibility: visible; }
+  .tip-above { bottom: calc(100% - 6px); }
+  .tip-below { top: calc(100% - 6px); }
+  .tip-c { left: 50%; transform: translateX(-50%); }
+  .tip-l { left: 0; }
+  .tip-r { right: 0; }
+  .tip-score { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--tip-title); }
+  .tip-theme { display: block; margin-top: 7px; font-size: 14px; font-weight: 500; line-height: 1.3; }
+  .tip-who { display: block; margin-top: 2px; font-size: 13px; color: var(--tip-who); }
+  .tip-hint { display: block; margin-top: 11px; font-family: var(--font-mono); font-size: 11px; color: var(--tip-hint); }
+
+  /* ======================================================================
+     FOOTER — legend + formula note
+     ====================================================================== */
+  .page-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 40px; margin-top: 28px; }
+  .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font-size: 13px; color: var(--ink-2); }
+  .legend-item { display: inline-flex; align-items: center; gap: 10px; }
+  .legend-dot-wrap { display: grid; place-items: center; width: 26px; height: 26px; }
+  .formula-note { font-size: 13px; color: var(--ink-3); }
+
+  /* ======================================================================
+     SCRIM + DRAWER
+     ====================================================================== */
+  .scrim {
+    position: fixed; inset: 0; z-index: 40; width: 100%; height: 100%; margin: 0; padding: 0; border: 0;
+    background: var(--scrim); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); cursor: default;
+    opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .5s;
+  }
+  .scrim.is-open { opacity: 1; visibility: visible; transition: opacity .35s ease, visibility 0s linear 0s; }
+
+  .drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 50; width: 46%; min-width: 440px; max-width: 100%;
+    display: flex; flex-direction: column; background: var(--surface); border-left: 1px solid var(--line-3);
+    box-shadow: -32px 0 80px rgba(0,0,0,0.06);
+    transform: translateX(100%); visibility: hidden;
+    transition: transform .5s cubic-bezier(.16,1,.3,1), visibility 0s linear .5s;
+  }
+  .drawer.is-open { transform: translateX(0); visibility: visible; transition: transform .5s cubic-bezier(.16,1,.3,1), visibility 0s linear 0s; }
+
+  .drawer-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px 0 32px; }
+  .x { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; margin: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+  .x:hover { background: var(--chip-bg); }
+  .x svg { width: 15px; height: 15px; }
+
+  .drawer-title-block { padding: 2px 32px 16px; border-bottom: 1px solid var(--line); }
+  .drawer-title-block h2 { font-size: 23px; line-height: 1.2; font-weight: 400; letter-spacing: -0.02em; }
+
+  .who-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+  .who-left { display: flex; align-items: center; gap: 10px; }
+  .avatar-ring { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--ink); font-family: var(--font-mono); font-size: 10.5px; }
+  .who-name { display: block; font-size: 13.5px; font-weight: 500; }
+  .who-role { display: block; margin-top: 1px; font-size: 11.5px; color: var(--ink-2); }
+  .score-chip { display: inline-flex; align-items: center; gap: 8px; height: 27px; padding: 0 11px 0 6px; border: 1px solid var(--line-2); border-radius: 999px; font-family: var(--font-mono); font-size: 11px; white-space: nowrap; }
+  .score-chip-sm { height: 24px; padding: 0 9px 0 6px; gap: 6px; font-size: 10.5px; }
+  .chip-dot-wrap { display: grid; place-items: center; width: 15px; height: 15px; }
+  .score-chip-sm .chip-dot-wrap { width: 12px; height: 12px; }
+
+  .definition { margin: 8px 0 0; max-width: 52ch; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+  .stat { padding-top: 10px; border-top: 1px solid var(--line); }
+  .stat-first { border-top: 1px solid var(--ink); }
+  .stat-label { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .stat-val { margin-top: 4px; font-size: 19px; letter-spacing: -0.02em; }
+
+  .drawer-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 32px 20px; }
+
+  .quote { padding: 18px 0 16px; border-bottom: 1px solid var(--line); }
+  .quote blockquote { font-size: 16px; line-height: 1.5; letter-spacing: -0.005em; text-indent: -0.4em; }
+  .quote-ref { display: none; margin-top: 10px; font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); }
+  body.show-details .quote-ref { display: block; }
+  .detail-toggle { height: 27px; padding: 0 11px; margin: 0; border: 1px solid var(--line-4); border-radius: 999px; background: var(--surface); font-size: 11.5px; color: var(--ink-2); cursor: pointer; }
+  .detail-toggle:hover { border-color: var(--ink); color: var(--ink); }
+  .detail-toggle[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+  .drawer-actions { display: flex; align-items: center; gap: 8px; }
+  .quote-indent { padding: 12px 0 10px 42px; }
+  .quote-indent blockquote { font-size: 14.5px; }
+  .quote-indent .quote-ref { margin-top: 7px; }
+
+  .also { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+  .quote-indent .also { margin-top: 8px; }
+  .also-label { margin-right: 4px; font-size: 11.5px; color: var(--ink-2); }
+  .tag { height: 27px; padding: 0 11px; margin: 0; border: 1px solid var(--line-4); border-radius: 999px; background: var(--surface); font-size: 11.5px; cursor: pointer; }
+  .tag:hover { border-color: var(--ink) !important; }
+
+  .group { padding: 18px 0 6px; border-bottom: 1px solid var(--line); }
+  .group-head { display: flex; align-items: center; gap: 10px; }
+  .group-who { flex: 1; min-width: 0; }
+
+  .drawer-foot { padding: 12px 32px 16px; border-top: 1px solid var(--line); background: var(--surface); }
+  .drawer-foot[hidden] { display: none; }
+  .foot-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 4px; margin: 0; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); font-size: 11.5px; cursor: pointer; }
+  .chip:hover { border-color: var(--ink) !important; }
+  .chip-avatar { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: var(--chip-bg); font-family: var(--font-mono); font-size: 9.5px; }
+  .cta { display: inline-flex; align-items: center; height: 38px; padding: 0 18px; margin: 12px 0 0; border: 0; border-radius: 999px; background: var(--ink); color: var(--surface); font-size: 12.5px; font-weight: 500; cursor: pointer; }
+  .cta:hover { background: #3A3A3A !important; }
+
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="topbar">
+    <div>
+      <div class="eyebrow" id="eyebrow"></div>
+      <h1 id="studyTitle"></h1>
+      <p class="focus-line" id="focusLine" hidden></p>
+    </div>
+    <div class="meta-block">
+      <div id="metaLine"></div>
+      <div id="generatedLine"></div>
+    </div>
+  </header>
+
+  <section class="matrix-wrap" aria-label="Matrix of themes by interview">
+    <div class="matrix-inner">
+      <div class="matrix-head" id="matrixHead"></div>
+      <div id="matrixBody"></div>
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    <div class="legend" id="legend"></div>
+    <div class="formula-note" id="formulaNote"></div>
+  </footer>
+
+</div>
+
+<button type="button" class="scrim" id="scrim" aria-label="Close quotes"></button>
+
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawerTitle" role="dialog">
+  <div class="drawer-top">
+    <span class="eyebrow" id="drawerEyebrow"></span>
+    <div class="drawer-actions">
+      <button type="button" class="detail-toggle" id="detailToggle" aria-pressed="false">Show details</button>
+      <button type="button" class="x" id="drawerClose" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="stroke:#121212; stroke-width:1.5px; stroke-linecap:round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+  </div>
+  <div class="drawer-title-block">
+    <h2 id="drawerTitle"></h2>
+    <div id="drawerHeadExtra"></div>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot" hidden></div>
+</aside>
+
+<script>
+(function () {
+
+  /* ========================================================================
+     DATA — injected by scripts/build_report.py. Everything here is already
+     computed (cells, scores, sort order) — this script only renders it and
+     handles interaction. It never recomputes a score; see
+     references/scoring-rubric.md for where the formulas live.
+     ======================================================================== */
+  const DATA = /*__THEME_DATA__*/null;
+
+  const { meta: STUDY, interviews: INTERVIEWS, themes: THEMES, definitions: DEFS,
+          cells: CELLS, scores: SCORES, sortedLabels: SORTED, maxScore: MAX_SCORE,
+          mappedCount: MAPPED } = DATA;
+
+  const BY_ID = Object.fromEntries(INTERVIEWS.map(i => [i.id, i]));
+  // Scale labels follow meta.scale: "severity" for a pain-type focus (default), "strength" for any other focus.
+  const SCALE_LABELS = {
+    severity: { 1: 'Minor friction', 3: 'Moderate issue', 5: 'Severe / blocking' },
+    strength: { 1: 'Passing mention', 3: 'Clear signal', 5: 'Strong / central' },
+  };
+  const SEV_LABEL = SCALE_LABELS[STUDY.scale] || SCALE_LABELS.severity;
+
+  const esc = str => String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const initials = name => /^I\d+$/.test(String(name)) ? String(name).slice(1) : String(name).split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const who = id => BY_ID[id] || { id, name: id, role: '', file: '' };
+  const whoLabel = id => { const w = who(id); return w.name === id ? id : `${w.name} · ${id}`; };
+
+  let selected = null; // { mode: 'cell'|'theme', iid, theme }
+
+  /* ========================================================================
+     HEADER
+     ======================================================================== */
+  document.getElementById('eyebrow').textContent = 'Theme explorer';
+  document.getElementById('studyTitle').textContent = STUDY.study_title;
+  if (STUDY.focus) {
+    const focusLine = document.getElementById('focusLine');
+    focusLine.textContent = `Focus: ${STUDY.focus}`;
+    focusLine.hidden = false;
+  }
+  document.getElementById('metaLine').textContent = `${INTERVIEWS.length} interviews · ${SORTED.length} themes · ${MAPPED} quotes`;
+  document.getElementById('generatedLine').textContent = `Generated ${STUDY.generated}`;
+  document.getElementById('formulaNote').textContent = 'Score is the sum of each person’s 1 / 3 / 5. Select a row for every quote, a cell for one person’s.';
+
+  /* ========================================================================
+     MATRIX
+     ======================================================================== */
+  const gridCols = `minmax(240px, 2.6fr) 136px repeat(${INTERVIEWS.length}, minmax(48px, 1fr))`;
+  const matrixHead = document.getElementById('matrixHead');
+  const matrixBody = document.getElementById('matrixBody');
+  matrixHead.style.gridTemplateColumns = gridCols;
+
+  matrixHead.innerHTML = `
+    <div class="col-label">Theme</div>
+    <div class="col-score-label">Score</div>
+    ${INTERVIEWS.map(i => `
+      <div class="col-person" title="${esc(i.name)}${i.role ? ' · ' + esc(i.role) : ''} · ${i.id}">
+        <div class="person-name">${esc(i.name.split(' ')[0])}</div>
+        <div class="person-id">${i.id}</div>
+      </div>`).join('')}
+  `;
+
+  function render() {
+    matrixBody.innerHTML = SORTED.map((label, ri) => {
+      const s = SCORES[label];
+      const rowSel = !!selected && selected.theme === label;
+      const pct = s.score ? Math.round(s.score / MAX_SCORE * 100) : 0;
+      const rankLabel = String(ri + 1).padStart(2, '0');
+
+      const cellsHtml = INTERVIEWS.map((p, ci) => {
+        const key = p.id + '|' + label;
+        const cell = CELLS[key];
+        if (!cell) return `<span class="cell-empty" aria-hidden="true"><span class="empty-dot"></span></span>`;
+        const sel = rowSel && selected.mode === 'cell' && selected.iid === p.id;
+        const tipPos = (ci >= INTERVIEWS.length - 3 ? 'tip-r' : ci < 1 ? 'tip-l' : 'tip-c') + ' ' + (ri === 0 ? 'tip-below' : 'tip-above');
+        const ring = sel ? `box-shadow: inset 0 0 0 2px #FFFFFF, 0 0 0 2px var(--dot-sel-ring);` : '';
+        return `
+          <button type="button" class="cell" data-iid="${p.id}" data-theme="${esc(label)}"
+            aria-label="${esc(p.name)}, ${esc(label)}: score ${cell.score}, ${esc(SEV_LABEL[cell.score])}, ${plural(cell.count, 'quote')}">
+            <span class="heat" style="background:var(--dot-${cell.score}); ${ring}"></span>
+            <span class="tip ${tipPos}" aria-hidden="true">
+              <span class="tip-score">${cell.score} · ${esc(SEV_LABEL[cell.score])}</span>
+              <span class="tip-theme">${esc(label)}</span>
+              <span class="tip-who">${esc(whoLabel(p.id))}</span>
+              <span class="tip-hint">${plural(cell.count, 'quote')} · click to read</span>
+            </span>
+          </button>`;
+      }).join('');
+
+      return `
+        <div class="matrix-row ${rowSel ? 'is-sel' : ''}" style="grid-template-columns:${gridCols}">
+          <button type="button" class="rl label-btn" data-theme="${esc(label)}" aria-label="${esc(label)}: all ${plural(s.quotes, 'quote')}">
+            <span class="rank">${rankLabel}</span>
+            <span class="rl-t" style="font-weight:${rowSel ? 500 : 400}">${esc(label)}</span>
+          </button>
+          <button type="button" class="rl score-btn" data-theme="${esc(label)}" aria-label="${esc(label)}: score ${s.score}, ${s.mentions} of ${INTERVIEWS.length} interviews">
+            <span class="score-num">${s.score}</span>
+            <span class="score-track"><span class="score-fill" style="width:${pct}%"></span></span>
+          </button>
+          ${cellsHtml}
+        </div>`;
+    }).join('');
+
+    matrixBody.querySelectorAll('.matrix-row').forEach(row => row.style.gridTemplateColumns = gridCols);
+    matrixBody.querySelectorAll('.label-btn, .score-btn').forEach(btn => btn.addEventListener('click', () => openTheme(btn.dataset.theme)));
+    matrixBody.querySelectorAll('.cell').forEach(btn => btn.addEventListener('click', () => openCell(btn.dataset.iid, btn.dataset.theme)));
+  }
+
+  /* ========================================================================
+     FOOTER LEGEND
+     ======================================================================== */
+  document.getElementById('legend').innerHTML = [1, 3, 5].map(sc => `
+    <span class="legend-item">
+      <span class="legend-dot-wrap"><span class="dot" style="width:26px; height:26px; background:var(--dot-${sc})"></span></span>
+      ${sc} · ${esc(SEV_LABEL[sc])}
+    </span>`).join('');
+
+  /* ========================================================================
+     DRAWER
+     ======================================================================== */
+  const drawer = document.getElementById('drawer');
+  const scrim = document.getElementById('scrim');
+  const drawerEyebrow = document.getElementById('drawerEyebrow');
+  const drawerTitle = document.getElementById('drawerTitle');
+  const drawerHeadExtra = document.getElementById('drawerHeadExtra');
+  const drawerBody = document.getElementById('drawerBody');
+  const drawerFoot = document.getElementById('drawerFoot');
+
+  function openDrawerUI() {
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    scrim.classList.add('is-open');
+    document.body.classList.add('drawer-open');
+    drawerBody.scrollTop = 0;
+    document.getElementById('drawerClose').focus({ preventScroll: true });
+  }
+  function closeDrawer() {
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    scrim.classList.remove('is-open');
+    document.body.classList.remove('drawer-open');
+    selected = null;
+    render();
+  }
+  scrim.addEventListener('click', closeDrawer);
+  document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer(); });
+
+  const detailToggle = document.getElementById('detailToggle');
+  detailToggle.addEventListener('click', () => {
+    const on = document.body.classList.toggle('show-details');
+    detailToggle.setAttribute('aria-pressed', String(on));
+    detailToggle.textContent = on ? 'Hide details' : 'Show details';
+  });
+
+  function dotChip(score) {
+    return `<span class="chip-dot-wrap"><span class="dot" style="width:12px; height:12px; background:var(--dot-${score})"></span></span>`;
+  }
+
+  function quoteCard(q, currentTheme, indent) {
+    const tags = q.tags || [];
+    return `
+      <article class="quote ${indent ? 'quote-indent' : ''}">
+        <blockquote>&ldquo;${esc(q.quote)}&rdquo;</blockquote>
+        <div class="quote-ref">${esc(q.ref)} · ${esc(who(q.interview_id).file)} · ${q.id}</div>
+        ${tags.length ? `<div class="also"><span class="also-label">Also tagged</span>${tags.map(l => `<button type="button" class="tag" data-theme="${esc(l)}">${esc(l)} →</button>`).join('')}</div>` : ''}
+      </article>`;
+  }
+
+  function wireTags() {
+    drawerBody.querySelectorAll('.tag[data-theme]').forEach(t => t.addEventListener('click', () => openTheme(t.dataset.theme)));
+  }
+
+  function openCell(iid, theme) {
+    const cell = CELLS[iid + '|' + theme];
+    if (!cell) return;
+    const w = who(iid);
+    selected = { mode: 'cell', iid, theme };
+    render();
+
+    drawerEyebrow.textContent = 'One interview';
+    drawerTitle.textContent = theme;
+    drawerHeadExtra.innerHTML = `
+      <div class="who-row">
+        <div class="who-left">
+          <span class="avatar-ring">${initials(w.name)}</span>
+          <span>
+            <span class="who-name">${esc(w.name)}</span>
+            <span class="who-role">${w.role ? esc(w.role) + ' · ' : ''}${iid}</span>
+          </span>
+        </div>
+        <span class="score-chip">${dotChip(cell.score)}${cell.score} · ${esc(SEV_LABEL[cell.score])}</span>
+      </div>`;
+
+    drawerBody.innerHTML = cell.quotes.map(q => quoteCard(q, theme, false)).join('');
+    wireTags();
+
+    const others = INTERVIEWS.filter(i => i.id !== iid && CELLS[i.id + '|' + theme]);
+    drawerFoot.hidden = false;
+    drawerFoot.innerHTML = `
+      ${others.length ? `
+      <div class="foot-label">Also mentioned by</div>
+      <div class="chips">${others.map(i => {
+        const c = CELLS[i.id + '|' + theme];
+        return `<button type="button" class="chip" data-iid="${i.id}">
+          <span class="chip-avatar">${initials(i.name)}</span>${esc(i.name.split(' ')[0])}
+          <span class="dot" style="width:12px;height:12px;background:var(--dot-${c.score})"></span>
+        </button>`;
+      }).join('')}</div>` : ''}
+      <button type="button" class="cta" id="allForTheme">All ${plural(SCORES[theme].quotes, 'quote')} for this theme →</button>`;
+    drawerFoot.querySelectorAll('.chip[data-iid]').forEach(b => b.addEventListener('click', () => openCell(b.dataset.iid, theme)));
+    document.getElementById('allForTheme').addEventListener('click', () => openTheme(theme));
+
+    openDrawerUI();
+  }
+
+  function openTheme(theme) {
+    const s = SCORES[theme];
+    if (!s) return;
+    selected = { mode: 'theme', theme };
+    render();
+
+    drawerEyebrow.textContent = 'All interviews';
+    drawerTitle.textContent = theme;
+    drawerHeadExtra.innerHTML = `
+      <p class="definition">${esc(DEFS[theme] || '')}</p>
+      <div class="stats-grid">
+        <div class="stat stat-first"><div class="stat-label">Score</div><div class="stat-val">${s.score}</div></div>
+        <div class="stat"><div class="stat-label">Interviews</div><div class="stat-val">${s.mentions} of ${INTERVIEWS.length}</div></div>
+        <div class="stat"><div class="stat-label">Average score</div><div class="stat-val">${s.avg.toFixed(2)}</div></div>
+        <div class="stat"><div class="stat-label">Quotes</div><div class="stat-val">${s.quotes}</div></div>
+      </div>`;
+
+    drawerBody.innerHTML = INTERVIEWS
+      .map(i => CELLS[i.id + '|' + theme])
+      .filter(Boolean)
+      .map(c => {
+        const w = who(c.interview_id);
+        return `<section class="group">
+          <div class="group-head">
+            <span class="avatar-ring">${initials(w.name)}</span>
+            <span class="group-who">
+              <span class="who-name">${esc(w.name)}</span>
+              <span class="who-role">${w.role ? esc(w.role) + ' · ' : ''}${c.interview_id}</span>
+            </span>
+            <span class="score-chip score-chip-sm">${dotChip(c.score)}${c.score} · ${esc(SEV_LABEL[c.score])}</span>
+          </div>
+          ${c.quotes.map(q => quoteCard(q, theme, true)).join('')}
+        </section>`;
+      }).join('');
+    wireTags();
+
+    drawerFoot.hidden = true;
+    drawerFoot.innerHTML = '';
+
+    openDrawerUI();
+  }
+
+  render();
+
+})();
+</script>
+</body>
+</html>
