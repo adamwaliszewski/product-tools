@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "themes.schema.json",
+  "title": "Theme Explorer dataset",
+  "description": "Authored dataset for the theme-explorer skill. See references/data-schema.md for field-by-field notes and references/scoring-rubric.md for the scoring model.",
+  "type": "object",
+  "required": ["meta", "interviews", "themes", "signals", "cell_scores"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["study_title", "generated", "source_folder", "rubric_version"],
+      "additionalProperties": false,
+      "properties": {
+        "study_title": { "type": "string", "minLength": 1 },
+        "generated": { "type": "string", "minLength": 1 },
+        "source_folder": { "type": "string", "minLength": 1 },
+        "rubric_version": { "type": "string", "minLength": 1 },
+        "focus": { "type": "string", "minLength": 1 },
+        "scale": { "type": "string", "enum": ["severity", "strength"] }
+      }
+    },
+    "interviews": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["interview_id", "source_file"],
+        "additionalProperties": false,
+        "properties": {
+          "interview_id": { "type": "string", "pattern": "^I[0-9]+$" },
+          "source_file": { "type": "string", "minLength": 1 },
+          "participant": { "type": "string", "minLength": 1 },
+          "role": { "type": "string" }
+        }
+      }
+    },
+    "themes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["label", "definition"],
+        "additionalProperties": false,
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "definition": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "signals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["signal_id", "interview_id", "themes", "quote", "source_ref"],
+        "additionalProperties": false,
+        "properties": {
+          "signal_id": { "type": "string", "pattern": "^I[0-9]+-S[0-9]+$" },
+          "interview_id": { "type": "string", "pattern": "^I[0-9]+$" },
+          "themes": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "quote": { "type": "string", "minLength": 1 },
+          "source_ref": { "type": "string", "minLength": 1 },
+          "unmapped": { "type": "boolean" }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "unmapped": { "const": true } } },
+            "then": { "properties": { "themes": { "maxItems": 0 } } }
+          },
+          {
+            "if": { "not": { "properties": { "unmapped": { "const": true } } } },
+            "then": { "properties": { "themes": { "minItems": 1 } } }
+          }
+        ]
+      }
+    },
+    "cell_scores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["interview_id", "theme", "score", "rationale"],
+        "additionalProperties": false,
+        "properties": {
+          "interview_id": { "type": "string", "pattern": "^I[0-9]+$" },
+          "theme": { "type": "string", "minLength": 1 },
+          "score": { "type": "integer", "enum": [1, 3, 5] },
+          "rationale": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

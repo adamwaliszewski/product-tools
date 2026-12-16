@@ -1,0 +1,152 @@
+signal_id,interview_id,themes,severity,quote,source_ref,unmapped
+I01-S01,I01,Workouts don't fit home life,1,"To do a workout I have to push the coffee table up against the sofa and roll the mat out in front of the TV. It's a bit of a faff, it takes a minute, but it's fine, I'm used to it now.",02:26,False
+I01-S02,I01,Workouts repeat,3,"Then I opened the app and it was ""Full Body Burn"". Which, I'm pretty sure, was the third time that month. I literally know it by heart.",02:54,False
+I01-S03,I01,Workouts repeat,3,"But my brain just switches off. On Tuesday I caught myself checking Slack on my phone during the rest bits, which I never used to do in the first months.",03:20,False
+I01-S04,I01,Workouts repeat,3,"There was one day, I think the Thursday of that same week, where I opened the app, saw it was the same one again and just closed it.",03:46,False
+I01-S05,I01,Plan ignores level or limits,1,"There was one week, maybe in July, where it was all mobility and stretching for the whole week. I think it was a recovery week or whatever they call it. I didn't break a sweat once. I remember thinking ""is this it?"", but then the week after it was normal again, so I didn't really care.",04:44,False
+I01-S06,I01,Progress is invisible,3,"That I'd been doing this for four months and the app's summary of my four months was ""nothing happened"". Which wasn't true! I knew I was stronger.",05:42,False
+I01-S07,I01,Progress is invisible,3,And then I went to put it in the app and there was nowhere to put it.,06:24,False
+I01-S08,I01,Progress is invisible,3,"Because if the app can't tell me it's working, then what am I paying for, the videos? There's YouTube.",06:49,False
+I01-S09,I01,Activity sync loses data,1,"There was one session, a few weeks ago, where it just didn't show up in Health. I'd done the whole thing and my Move ring was way behind.",07:57,False
+I01-S10,I01,Workouts repeat,3,"I'm probably getting less out of it. And, like I said, I skipped that Thursday. That's the first time I skipped because I didn't want to, not because I was busy.",09:29,False
+I01-S11,I01,Workouts repeat,3,"When I skip because I'm bored, that's worse, because it means the thing I paid for isn't doing its job. It's like a gym where you only ever see the same three machines.",09:56,False
+I01-S12,I01,Workouts don't fit home life,1,"Sometimes, if there's a jumping one, I think about my downstairs neighbour, because it's an old building and the floors are thin, but I just do the low version.",11:22,False
+I01-S13,I01,Workouts repeat,3,"It depends a bit on whether it gets more interesting, to be honest. If it's the same Full Body Burn in March, I'll think about it.",11:51,False
+I02-S01,I02,Workouts don't fit home life,5,"About two minutes into the jumping jacks I hear the door upstairs. And then Ada's on the stairs, crying, properly crying, in her pyjamas, saying there was a monster in the ceiling.",03:44,False
+I02-S02,I02,Workouts don't fit home life,5,"I sat on the bottom stair afterwards with my phone, Marcus frozen on pause mid-jump, and I just thought, there is no time in this house where I can do this.",04:21,False
+I02-S03,I02,Workouts don't fit home life,5,"So my workouts were half a workout. I was always tiptoeing, listening for the stairs.",05:27,False
+I02-S04,I02,Plan ignores level or limits,3,"And on the Monday of week two, so a few days before the monster night, it gave me burpees. Three rounds of burpees. I didn't even know what a burpee was until Marcus showed me. I did them, because I'm stubborn, and then I couldn't walk down the stairs properly for two days.",06:03,False
+I02-S05,I02,Plan ignores level or limits,3,"So I lost half that week, basically. Not the end of the world, but it did make me wonder who the plan was for. It wasn't for a forty-one-year-old who'd been on the sofa for fifteen years.",06:40,False
+I02-S06,I02,Missed days feel like failure;Reminders at the wrong time,5;3,"And the morning after my streak went from thirty-four to zero, I'm lying there sweating through the sheets and my phone buzzes, and it's ExampleFit: ""Your streak is gone. Don't give up now!"" Like I'd decided to give up.",08:32,False
+I02-S07,I02,Missed days feel like failure;Reminders at the wrong time,5;3,"No ""get well soon"", no ""your streak is paused"". Just gone. I muted the notifications right there, in bed.",09:04,False
+I02-S08,I02,Missed days feel like failure,5,"Every evening I'd sit down at nine and think ""I should"", and then I'd think about that zero. Starting again from nothing felt worse than not starting at all.",09:33,False
+I02-S09,I02,Reminders at the wrong time,3,"I had it set for the evening, but it went off at eight, which in our house is bath time. ""Time to move, Daniel!"" while I'm kneeling by the bath holding a wet four-year-old.",10:10,False
+I02-S10,I02,Billing feels like a trap,5,I hadn't opened the app for a month. I'd honestly forgotten I was paying for it.,10:48,False
+I02-S11,I02,Billing feels like a trap,5,"I sat at the kitchen table for twenty minutes, tapping round in circles, getting angrier and angrier.",11:18,False
+I02-S12,I02,Billing feels like a trap,5,"And it's in the App Store settings, under my Apple account, not in the app at all.",11:55,False
+I02-S13,I02,Billing feels like a trap,5,"Like they'd hidden it on purpose. Maybe they didn't, I don't know. But that's how it felt.",12:27,False
+I02-S14,I02,Billing feels like a trap,5,But I left a one-star review that night. First review I've ever written. I said the workouts were fine and the cancelling was a disgrace.,12:27,False
+I02-S15,I02,,,"That's what I really wanted, a workout I could do live with my brother over video.",13:39,True
+I02-S16,I02,Missed days feel like failure;Billing feels like a trap,5;5,The thing that actually killed it was that message on that morning. And then the cancelling made sure I wasn't coming back.,14:42,False
+I02-S17,I02,Workouts don't fit home life,5,It felt like the whole thing was made for someone with a spare room and no kids.,15:18,False
+I03-S01,I03,Workouts don't fit home life,3,"But even then there were bits where it was ""OK, now skater hops"" and there was no quiet swap, so I just skipped every jump.",04:37,False
+I03-S02,I03,Workouts don't fit home life,3,"A bit pointless, honestly. Twenty minutes, and probably eight of it was me standing still, waiting.",05:14,False
+I03-S03,I03,Workouts don't fit home life,3,"It's not the app's fault my flat's tiny, but I feel like I'm doing the watered-down version most of the time.",05:14,False
+I03-S04,I03,Progress is invisible,3,"I opened the app to see if it could tell me anything else, and it's the weight graph, flat line, and the streak, and that's it.",07:10,False
+I03-S05,I03,Progress is invisible,3,Two months of effort and the only number I had was the one that hadn't moved.,07:46,False
+I03-S06,I03,Progress is invisible,3,"That evening I was on the sofa with the App Store open on the subscription screen, my thumb kind of hovering over cancel. I really nearly did it.",08:17,False
+I03-S07,I03,Missed days feel like failure,5,"On the Saturday, when I finally surfaced, I opened it and the weekly goal was red. Zero out of three, red. And the streak, I'd had seven weeks in a row of hitting my goal, gone. Back to nothing.",09:26,False
+I03-S08,I03,Missed days feel like failure,5,It felt like I'd failed at one more thing. That's exactly what I thought. One more thing.,09:26,False
+I03-S09,I03,Missed days feel like failure,5,"I didn't open it for over a week. Partly because I was tired, and partly because I didn't want to see the red again.",10:43,False
+I03-S10,I03,Reminders at the wrong time,3,"And my phone buzzes in my scrubs pocket, loud, and the screen lights up through the fabric: ""Time to move, Sofia!""",11:27,False
+I03-S11,I03,Reminders at the wrong time,3,"But it took me ages to find the setting, and it did make me think, does this app know anything about me at all?",12:06,False
+I03-S12,I03,Missed days feel like failure,5,"If the week has four nights in it, I've failed it before it starts. That's quite a thing to feel about an exercise app.",12:49,False
+I03-S13,I03,Missed days feel like failure,5,"But every time I miss a week because of nights, it's like starting from zero and being told off for it.",15:32,False
+I04-S01,I04,Plan ignores level or limits;Unsure if it's safe,5;5,"I'd ticked ""knee issue"" in the quiz, and on day four it had me doing jump squats and skater hops, and because the video's filmed straight from the front I couldn't tell whether my knee was going past my toes or caving in or what it was doing, which is exactly the thing my physio drilled into me to watch.",04:57,False
+I04-S02,I04,Unsure if it's safe,5,"The instructor said ""keep your knees soft"" and ""nice and controlled"", which, fine, but I had no idea whether I was doing it right.",06:00,False
+I04-S03,I04,Unsure if it's safe,5,I honestly lay in bed that Wednesday night going through it. What if I've torn it again?,06:38,False
+I04-S04,I04,Plan ignores level or limits,5,"And let down, because I'd done the one thing I was supposed to do. I'd told it about the knee.",07:31,False
+I04-S05,I04,Unsure if it's safe,5,"So the answer was basically ""don't use the app"". It didn't tell me anything about how to do the move safely, or what to do instead.",08:28,False
+I04-S06,I04,Plan ignores level or limits,5,"I sat there on the sofa looking at that tick and at the jump squats on the same screen, more or less. I couldn't find anywhere to say ""and I mean it"".",10:08,False
+I04-S07,I04,Plan ignores level or limits;Unsure if it's safe,5;5,"That was the moment I thought, this isn't for me. It's not that it was too hard. It was that it didn't seem to be listening, and I couldn't see whether I was doing myself damage.",10:44,False
+I04-S08,I04,Progress is invisible,1,"I never got far enough to see whether anything changed, really.",11:11,False
+I04-S09,I04,Billing feels like a trap,3,"Then on the Saturday morning I got an email, ""Welcome to ExampleFit Monthly"", fourteen ninety-nine. Day seven. It had gone out. I hadn't decided anything.",11:38,False
+I04-S10,I04,Billing feels like a trap,3,"I wanted to make a decision, and the decision got made for me. That's what annoyed me. Not the money as such. Being rushed.",12:12,False
+I05-S01,I05,Unsure if it's safe,3,"And I just went cold. Because I'd done them. Several times by then, every core day.",03:20,False
+I05-S02,I05,Plan ignores level or limits,5,"I'd ticked the box. That box was the whole reason I chose this app over the others, and it gave me exactly the exercises the mum group said to avoid.",03:48,False
+I05-S03,I05,Unsure if it's safe,3,"And I was a bit worried about my pelvic floor as well, because I'd had a little leak once when I did the jumping version of something, which nobody tells you about. So I booked a women's health physio.",04:19,False
+I05-S04,I05,Plan ignores level or limits,5,"I did go into settings and switch ""postpartum"" off and on again, in case it hadn't saved, and the next week there were still planks. So I stopped trusting it on that.",05:05,False
+I05-S05,I05,Plan ignores level or limits,5,"But I came quite close to switching. If I'd been on monthly, I'm honestly not sure I'd still be here.",05:39,False
+I05-S06,I05,Workouts don't fit home life,3,"I go to pause, and the pause button is this tiny thing in the corner that only appears if you tap the screen first.",06:40,False
+I05-S07,I05,Workouts don't fit home life,3,"And I couldn't find where I'd stopped. There's a bar at the bottom you can drag, but it doesn't show which exercise is where, so I was dragging it back and forth looking for the lunges.",07:15,False
+I05-S08,I05,Workouts don't fit home life,3,"It's not the app's fault he wakes up, obviously. But it's an app for doing at home, and home has babies in it.",07:54,False
+I05-S09,I05,,,"I'd really love a dark mode, just for my eyes at that hour.",08:23,True
+I05-S10,I05,Missed days feel like failure,3,"Then on the seventh day he had a good night, I got up at five, opened the app, and there was a big banner: ""You missed 6 days."" With the streak gone grey underneath.",08:54,False
+I05-S11,I05,Missed days feel like failure,3,"But it felt like it was telling me off. And you already have so much guilt as a new mum, about everything.",09:23,False
+I05-S12,I05,Progress is invisible,3,"I felt worse. I'd actually been feeling quite good that month, and then I looked at the two pictures and I honestly couldn't see any difference.",10:43,False
+I05-S13,I05,Progress is invisible,3,"But the app doesn't know about any of that. It's got the photos and the weight, and those are the two things that make a new mum feel rubbish. There's nowhere that says ""you're stronger than you were"".",11:05,False
+I05-S14,I05,Plan ignores level or limits,5,"Which, fine, but I'd told the quiz I'd had a baby, that was supposed to be its job.",12:12,False
+I05-S15,I05,Unsure if it's safe,3,"And I still have a little worry in the back of my head every time I do a squat, is my tummy doing the right thing, am I pushing down on my pelvic floor.",13:13,False
+I05-S16,I05,Plan ignores level or limits,5,Five months in and I'm still working around it. I told it the single most important thing about my body right now and it just… didn't listen.,13:52,False
+I06-S01,I06,Billing feels like a trap,5,"I've replayed that screen in my head a hundred times. I think annual was already selected, the big green box, and monthly was the small grey one underneath, and maybe my tap didn't register, I don't know.",03:51,False
+I06-S02,I06,Billing feels like a trap,5,"About a day later: rejected. Standard email, no real reason. So then I wrote to ExampleFit support through the help page in the app. And then nothing. Nothing for nine days.",04:19,False
+I06-S03,I06,Billing feels like a trap,5,Like I'd been tricked. Honestly. Like the whole screen was designed so people like me tap the wrong thing.,05:21,False
+I06-S04,I06,Workouts don't fit home life,5,"It's the neighbour from downstairs. Older guy, in a dressing gown. He says his lampshade is swinging.",06:42,False
+I06-S05,I06,Workouts don't fit home life,5,"Something like, ""I have received a complaint about noise from your flat in the evenings. Please be considerate. Repeated complaints may affect your tenancy."" And everyone knew it was me.",07:07,False
+I06-S06,I06,Workouts don't fit home life,5,"So the idea that a workout app could get me kicked out, that was a real fear. I was actually stressed about it for a week.",08:17,False
+I06-S07,I06,Plan ignores level or limits,3,"I wasn't sweating. I'd finish and think, did I even work out?",08:50,False
+I06-S08,I06,Plan ignores level or limits;Billing feels like a trap,3;5,I paid for a whole year of something that was too easy. Sixty euros for stretching I could get on YouTube for free.,09:20,False
+I06-S09,I06,Workouts don't fit home life,5,"Honestly, the neighbour thing ruined the app for me more than anything except the money.",10:47,False
+I06-S10,I06,Missed days feel like failure,3,"And I just stopped opening it. Not a big decision, I just didn't.",11:19,False
+I06-S11,I06,Missed days feel like failure,3,"But mostly, once I'd had that week off, getting back in felt like starting from zero, and I didn't have the energy for starting from zero.",12:58,False
+I06-S12,I06,Billing feels like a trap,5,"Nine days with no answer, after you've just taken sixty euros from a student.",14:34,False
+I07-S01,I07,Plan ignores level or limits,3,"And by the time I'm actually lying there, the young woman on the screen has done the first leg raise and moved on to something else. I'm always two moves behind. Always.",03:49,False
+I07-S02,I07,Unsure if it's safe,3,"I can hear her, ""and lift, and hold"", but I don't know what she's lifting.",04:22,False
+I07-S03,I07,Unsure if it's safe,3,I had a twinge in my lower back on Monday afternoon and I did wonder whether that was the bridge done wrong.,04:54,False
+I07-S04,I07,Unsure if it's safe,3,"So mostly I just listen and guess, and hope I'm not doing myself a mischief.",05:33,False
+I07-S05,I07,Unsure if it's safe,3,I'd rather not be the one who did her back in following a phone.,06:03,False
+I07-S06,I07,Plan ignores level or limits,3,"I'm a beginner who is sixty-three, not a beginner who is twenty-five, and I don't think the plan knows the difference.",06:43,False
+I07-S07,I07,Plan ignores level or limits,3,I was still getting up from the first lot when she was going down for the second.,07:22,False
+I07-S08,I07,Unsure if it's safe,3,"There was one in October, a twist lying on your side, and I did it with the wrong leg on top for the whole thing.",08:25,False
+I07-S09,I07,Progress is invisible,3,"And then I sat there with my tea and thought: well, am I any stronger? What have I actually got to show for it?",09:07,False
+I07-S10,I07,Progress is invisible,3,"There was nothing saying ""a year ago you could do this, and now you can do that"".",09:34,False
+I07-S11,I07,Progress is invisible,3,"But I did think, sitting there with my pen, I've been paying for an app for a year and I'm keeping my records in a notebook like it's 1985.",11:28,False
+I07-S12,I07,Progress is invisible,3,"It made me wonder, for a day or two, whether I'd just been going through the motions for a year.",12:04,False
+I07-S13,I07,Workouts repeat,1,"There's one with the shoulder rolls I'm sure I've done twenty times by now. That's not really a complaint, I quite like knowing what's coming.",12:50,False
+I08-S01,I08,Activity sync loses data,5,"And my weekly goal said ""failed"". In red. Four of five. And I just stood there, still sweating, thinking, no, that's wrong. The goal is five activities a week, runs and strength combined, and I'd done six. The long run from that morning wasn't there.",03:39,False
+I08-S02,I08,Activity sync loses data,5,"But it's at least the fourth time something like this has happened, and every time it's the same feeling, like, why am I even logging this?",04:14,False
+I08-S03,I08,Activity sync loses data,5,"Twelve runs, gone, as far as ExampleFit was concerned.",04:48,False
+I08-S04,I08,Activity sync loses data,5,I emailed support and got a reply about four days later with a help article that told me to disconnect and reconnect the Garmin.,05:28,False
+I08-S05,I08,Activity sync loses data,5,"If the data's wrong, what's the point of the data?",06:40,False
+I08-S06,I08,Activity sync loses data,5,I nearly cancelled. Genuinely.,07:17,False
+I08-S07,I08,Activity sync loses data,5,"But I now screenshot my Garmin week every Sunday night, so I've got my own record, which is ridiculous.",08:04,False
+I08-S08,I08,Workouts repeat,3,one evening I was looking at the list and realised I'd done the Runner's Strength circuit eleven times. Eleven.,08:33,False
+I08-S09,I08,Workouts repeat,3,"And it isn't, it's the same session on rotation. It didn't make me want to stop, it's still a decent session for runners, but it lost the plan feeling.",09:04,False
+I08-S10,I08,,,"I'd love the Spotify controls inside the workout player, just a little skip button at the bottom.",09:40,True
+I08-S11,I08,Progress is invisible,3,"The calf feeling fine is good, but that's an absence of a problem, not a sign I'm getting stronger.",10:21,False
+I08-S12,I08,Plan ignores level or limits;Progress is invisible,1;3,"I bought a pair of twelve-kilo dumbbells in August because the bodyweight split squats were getting easy, and there's no option to add weights in the app, so I just hold them and it doesn't know.",10:57,False
+I08-S13,I08,Progress is invisible,3,But none of that came from ExampleFit.,11:33,False
+I08-S14,I08,Activity sync loses data,5,"I haven't gone annual, and the reason I haven't gone annual is purely the sync thing.",14:05,False
+I08-S15,I08,Activity sync loses data,5,"If Sunday happens again, I think that's it.",14:40,False
+I09-S01,I09,Workouts don't fit home life,3,"About twenty seconds in there's this bang, bang, bang from below.",03:32,False
+I09-S02,I09,Workouts don't fit home life,3,"It didn't really feel like a workout after that, if I'm honest. I was sort of whispering through it.",03:59,False
+I09-S03,I09,Workouts don't fit home life,3,And from then on I always asked for a ground floor room when I checked in.,04:30,False
+I09-S04,I09,Workouts repeat,1,"And after that, honestly, I just did those three, round and round. Bit samey, but they did the job.",05:17,False
+I09-S05,I09,Reminders at the wrong time,5,"And while I'm looking at that, the car in front brakes, and I had to stamp on mine. Didn't hit anything. But that genuinely scared me.",06:04,False
+I09-S06,I09,Reminders at the wrong time,5,Should have been a ten-second job and it took a quarter of an hour in a service station car park in the rain.,06:57,False
+I09-S07,I09,Reminders at the wrong time,5,"That's not an annoying notification any more, that's dangerous.",07:34,False
+I09-S08,I09,Missed days feel like failure,5,"And I remember saying out loud to my wife, ""every Friday the app tells me I've failed"".",08:52,False
+I09-S09,I09,Missed days feel like failure,5,I opened it to do a workout and it told me off. So I closed it.,09:35,False
+I09-S10,I09,Missed days feel like failure,5,"Seven weeks, gone, for two bad weeks. So I didn't.",10:09,False
+I09-S11,I09,Missed days feel like failure,5,"But it's all or nothing in there, isn't it, five out of five or you've failed.",12:00,False
+I09-S12,I09,Reminders at the wrong time,5,"It's just that my life isn't at home four nights a week, and the app didn't seem to know that, even though I'd told it ""hotel room"" in the quiz.",13:12,False
+I10-S01,I10,Progress is invisible,3,"I weigh myself every Monday morning before school and put it into the app, and the little graph, which had been going down so nicely, just went flat. A flat line.",03:07,False
+I10-S02,I10,Progress is invisible,3,"And I stood in the bathroom thinking, eight weeks of five workouts a week, forty workouts, and this is what it says about me. Nothing happened.",03:47,False
+I10-S03,I10,Progress is invisible,3,And the only thing the app could show me was my weight. There's nothing else in there.,04:25,False
+I10-S04,I10,Progress is invisible,3,"I went to put it in the app, and there's nowhere to put it.",05:34,False
+I10-S05,I10,Progress is invisible,3,But none of that's in the app. The app only knows the line.,06:15,False
+I10-S06,I10,Workouts repeat,3,"Same moves, same order, same instructor.",07:36,False
+I10-S07,I10,Workouts repeat,3,"Because the confetti said ""level up"", and I'm a teacher, and if I gave my class the same worksheet with bigger numbers on it, I wouldn't call it the next level.",08:19,False
+I10-S08,I10,Workouts repeat,3,"So I've basically written my own week now. Which I'm happy to do, I'm a planner, but it's not why I'm paying for a plan.",09:22,False
+I10-S09,I10,Activity sync loses data,1,"I've got it linked to Google Fit, and since my phone had an update, sometime in October, it counts my steps twice.",10:27,False
+I10-S10,I10,,,I'd honestly love vegetarian meal ideas in there.,11:00,True
+I10-S11,I10,Progress is invisible,3,That's not my story. My story's much better than the line.,12:01,False
+I11-S01,I11,Plan ignores level or limits,3,"But I thought, OK, it's in my plan, my plan is low impact, the app knows about me, I wrote it in the box.",05:08,False
+I11-S02,I11,Unsure if it's safe,3,"After the second round, maybe at minute ten or eleven, my heart was pounding. Really pounding, I could feel it here, in my neck, in my ears. And then I felt dizzy.",05:41,False
+I11-S03,I11,Plan ignores level or limits;Unsure if it's safe,3;3,"My plan said ""low impact"", I had told it I am a beginner with diabetes, and then it gives me a HIIT day, and there I am on the sofa with my heart going like a drum and my head spinning, and I have absolutely no idea: is this normal, is this simply what exercise feels like when you are unfit, or is this dangerous and I should call somebody?",07:02,False
+I11-S04,I11,Unsure if it's safe,3,"In the app I found nothing. No ""if you feel dizzy, stop and sit down"". No ""your heart should be about this fast"".",08:35,False
+I11-S05,I11,Plan ignores level or limits,3,Maybe the box is only decoration.,10:18,False
+I11-S06,I11,Plan ignores level or limits,3,"A low impact plan, with HIIT in it, twice. I still don't understand this.",10:51,False
+I11-S07,I11,Unsure if it's safe,3,"And I am a bit afraid to stand up from the armchair, because I don't know what is safe for my heart and what isn't.",12:30,False
+I11-S08,I11,Progress is invisible,1,"But my blood sugar, whether all this is helping, I can't really tell.",13:44,False
+I11-S09,I11,Billing feels like a trap,1,"But I did think, hmm, fifteen euros a month, it's quite a lot for stretching.",14:27,False
+I12-S01,I12,Plan ignores level or limits,1,"Day five was suddenly a bit of a jump, like days one to four were a gentle hello and day five was ""surprise, burpees!""",02:35,False
+I12-S02,I12,Workouts don't fit home life,3,"And then there was a bit with jumping jacks, and the whole floor's wooden, and Tola turns round and goes, ""Chloe. Oh my God. The whole desk is shaking. I'm literally doing simultaneous equations.""",04:32,False
+I12-S03,I12,Workouts don't fit home life,3,He walked through three times in twenty minutes.,05:07,False
+I12-S04,I12,Workouts don't fit home life,3,"It was a twenty-minute workout and it took me, like, forty, because of all the stopping, and I kept losing where I was in the video. I remember thinking, there is literally nowhere in this house that's mine.",05:44,False
+I12-S05,I12,Missed days feel like failure,5,"And it says ""Day 1 of 30"". All the little circles empty. All of them.",07:32,False
+I12-S06,I12,Missed days feel like failure,5,"It just put me back to the start. It felt like the app was going, ""You failed. Start again.""",07:56,False
+I12-S07,I12,Missed days feel like failure,5,"And that night, in bed, I deleted it.",08:37,False
+I12-S08,I12,Missed days feel like failure,5,"The counter was the thing that kept me going, and then the counter was the thing that, like, punished me. The thing I loved most was the thing that made me quit.",09:52,False
+I12-S09,I12,Missed days feel like failure,5,"Like, starting from one again, knowing one bad night can wipe it out. Nope.",10:33,False
+I12-S10,I12,Missed days feel like failure,5,"It wasn't the birthday that stopped me, and it wasn't even the landing. It was opening the app and seeing ""Day 1"".",14:19,False
