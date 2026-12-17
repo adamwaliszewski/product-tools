@@ -10,7 +10,7 @@ You choose the focus (pain points, needs, motivations, feature requests, behavio
 
 By **Adam Waliszewski** · [adamwaliszewski.com](https://adamwaliszewski.com)
 
-> Open `examples/sample-report.html` in a browser to see a finished report built from 12 fictional interviews.
+> **[Try the live example report](https://adamwaliszewski.github.io/product-tools/theme-explorer/examples/sample-report.html)**, built from 12 fictional interviews, or open `examples/sample-report.html` locally.
 
 ## Why use it
 
@@ -47,6 +47,14 @@ It works for any domain: B2B or consumer, software, hardware or services.
 | `unmapped-signals.md` | Signals that didn't fit any theme, grouped by interview. Only written if there are any. |
 
 In the report you can click a theme to read all its quotes, click a cell to read one person's quotes on that theme, jump to related themes via "Also tagged", and switch on **Show details** to see each quote's timestamp, source file and signal ID. The focus is shown under the study title.
+
+![A theme opened from the heatmap: score 26, six of twelve interviews, and every quote grouped by person](docs/report-theme.png)
+
+*Click a theme: the score is broken down into the people and quotes behind it.*
+
+![One person's quotes on one theme, with timestamp, source file and signal ID under each quote](docs/report-quote-trail.png)
+
+*Click a cell and switch on Show details: every quote leads back to the minute and file it came from.*
 
 ## How it works
 
@@ -184,7 +192,9 @@ theme-explorer/
 ├── CHANGELOG.md                 Version history
 ├── .gitattributes               Keeps line endings as LF on every OS
 ├── docs/
-│   └── preview.png              Screenshot of the example report
+│   ├── preview.png              Screenshot of the example report
+│   ├── report-theme.png         A theme opened, with all its quotes
+│   └── report-quote-trail.png   One person's quotes with source details
 ├── assets/
 │   └── report-template.html     Fixed report template (edit this, never a generated report)
 ├── scripts/

@@ -1,5 +1,9 @@
 # Changelog
 
+## Documentation update — 2026-12-17
+
+- README: link to the live example report and two more screenshots of the report (a theme opened, a quote's source trail). No change to the skill.
+
 ## 1.0.0 — 2026-12-16
 
 - First public release.
