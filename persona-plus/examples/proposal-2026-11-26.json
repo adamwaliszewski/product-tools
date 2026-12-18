@@ -1,0 +1,192 @@
+{
+  "schema": "persona-plus-proposal/3",
+  "persona": "P1",
+  "date": "2026-11-26",
+  "author": "agent",
+  "batch": "Interviews I10–I12",
+  "summary": "I10 and I12 strengthen the streak, progress-proof, shared-effort and weekend-planning claims, sharpen the repetition pain (repeats disguised as progress) and contest the reminder habit; I11 fits a different segment, so nothing is proposed from it.",
+  "files": [
+    "../interviews/I10-hana-sato.md",
+    "../interviews/I11-marco-bellini.md",
+    "../interviews/I12-chloe-adeyemi.md"
+  ],
+  "evidence": [
+    {
+      "id": "EV-0056",
+      "study": "S1",
+      "source": "I10 Hana Sato",
+      "date": "2026-11-24",
+      "where": "07:15",
+      "quote": "I open the app and it says \"Level up! Sculpt and Burn, Level 3\"."
+    },
+    {
+      "id": "EV-0057",
+      "study": "S1",
+      "source": "I10 Hana Sato",
+      "date": "2026-11-24",
+      "where": "07:36",
+      "quote": "So it's the same workout, just longer."
+    },
+    {
+      "id": "EV-0058",
+      "study": "S1",
+      "source": "I10 Hana Sato",
+      "date": "2026-11-24",
+      "where": "08:19",
+      "quote": "if I gave my class the same worksheet with bigger numbers on it, I wouldn't call it the next level. I'd call it the same worksheet."
+    },
+    {
+      "id": "EV-0059",
+      "study": "S1",
+      "source": "I12 Chloe Adeyemi",
+      "date": "2026-11-12",
+      "where": "07:32",
+      "quote": "And it says \"Day 1 of 30\". All the little circles empty. All of them."
+    },
+    {
+      "id": "EV-0060",
+      "study": "S1",
+      "source": "I10 Hana Sato",
+      "date": "2026-11-24",
+      "where": "14:47",
+      "quote": "I'd want the app to have shown me what I'd actually done. The three centimetres, the plank, the six months without missing."
+    },
+    {
+      "id": "EV-0061",
+      "study": "S1",
+      "source": "I10 Hana Sato",
+      "date": "2026-11-24",
+      "where": "11:34",
+      "quote": "Reminders I don't have on. I've got my planner. The planner is my reminder."
+    },
+    {
+      "id": "EV-0062",
+      "study": "S1",
+      "source": "I10 Hana Sato",
+      "date": "2026-11-24",
+      "where": "08:56",
+      "quote": "But last Thursday was the first time it really bothered me, because it was dressed up as something new."
+    },
+    {
+      "id": "EV-0063",
+      "study": "S1",
+      "source": "I10 Hana Sato",
+      "date": "2026-11-24",
+      "where": "09:22",
+      "quote": "On Saturday morning I sat down with a cup of tea and the app and tried to find something different for next week."
+    },
+    {
+      "id": "EV-0064",
+      "study": "S1",
+      "source": "I12 Chloe Adeyemi",
+      "date": "2026-11-12",
+      "where": "01:55",
+      "quote": "and Nadia joined it on her phone at the same time, we were on FaceTime doing it together."
+    },
+    {
+      "id": "EV-0065",
+      "study": "S1",
+      "source": "I12 Chloe Adeyemi",
+      "date": "2026-11-12",
+      "where": "05:44",
+      "quote": "I remember thinking, there is literally nowhere in this house that's mine. Not even one square metre."
+    }
+  ],
+  "changes": [
+    {
+      "cid": "C1",
+      "op": "add",
+      "claim": {
+        "id": "P1-PAIN-09",
+        "statement": "Feels cheated when a 'level up' turns out to be the same workout with longer timings."
+      },
+      "evidence": [
+        "EV-0056",
+        "EV-0057"
+      ],
+      "rationale": "New, specific pain in I10: the plan's progression repeats moves, only stretches the timings and announces it as a new level."
+    },
+    {
+      "cid": "C2",
+      "op": "add",
+      "claim": {
+        "id": "P1-BEH-07",
+        "term": "the next level",
+        "statement": "Means new moves and a new challenge, not the same routine for longer."
+      },
+      "evidence": [
+        "EV-0058"
+      ],
+      "rationale": "I10 says plainly what she expects 'level' to mean; useful vocabulary for plan-progression copy."
+    },
+    {
+      "cid": "C3",
+      "op": "support",
+      "claim": "P1-PAIN-03",
+      "evidence": [
+        "EV-0059"
+      ],
+      "rationale": "I12: one missed day reset a 30-day challenge to 'Day 1', and she deleted the app that night. Fourth source."
+    },
+    {
+      "cid": "C4",
+      "op": "support",
+      "claim": "P1-OUT-02",
+      "evidence": [
+        "EV-0060"
+      ],
+      "rationale": "I10 wanted the app to show measurements, plank time and consistency instead of weight. Third distinct source, so signal becomes confirmed."
+    },
+    {
+      "cid": "C5",
+      "op": "contradict",
+      "claim": "P1-BEH-06",
+      "evidence": [
+        "EV-0061"
+      ],
+      "rationale": "I10 keeps reminders off and plans in a paper planner, so reminders are not a nudge for everyone in the segment."
+    },
+    {
+      "cid": "C6",
+      "op": "modify",
+      "claim": "P1-PAIN-05",
+      "set": {
+        "statement": "Disengages when the same workout keeps coming back, especially when it is presented as new or as progress; an occasional familiar workout is welcome."
+      },
+      "evidence": [
+        "EV-0062"
+      ],
+      "rationale": "I10 likes familiar workouts but was bothered when a repeat was dressed up as new. Narrows the claim; I09's contradiction still stands."
+    },
+    {
+      "cid": "C7",
+      "op": "support",
+      "claim": "P1-BEH-04",
+      "evidence": [
+        "EV-0063"
+      ],
+      "rationale": "First evidence for the workshop guess: I10 plans next week's workouts on Saturday morning."
+    },
+    {
+      "cid": "C8",
+      "op": "support",
+      "claim": "P1-FEEL-02",
+      "evidence": [
+        "EV-0064"
+      ],
+      "rationale": "I12 did a challenge on FaceTime with a friend in another home. Third distinct source after I02 and I09."
+    },
+    {
+      "cid": "C9",
+      "op": "add",
+      "claim": {
+        "id": "P1-CTX-07",
+        "statement": "Has no room of their own to exercise in."
+      },
+      "evidence": [
+        "EV-0065"
+      ],
+      "rationale": "I12 shares a bedroom and has no space of her own."
+    }
+  ]
+}
