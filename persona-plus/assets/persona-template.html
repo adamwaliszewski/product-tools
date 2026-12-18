@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Persona+">
+<meta name="author" content="Adam Waliszewski · adamwaliszewski.com">
+<title>{{TITLE}}</title>
+<!-- Generated from PERSONA.md by persona.py. Don't edit; change PERSONA.md and run build. -->
+<style>
+/* Two screens: #persona (who they are) and #moments (the two moments that hurt most).
+   Every statement has a two-state icon: click (or Enter) opens the evidence panel on the right with every
+   quote and where it comes from. Empty image slots offer the image prompt to copy.
+   Look: Hairline x Sigmoid (adamwaliszewski.com), editorial: white, ink, 1 px hairlines, square corners, no shadows,
+   Inter + JetBrains Mono when installed (system fonts otherwise). The accent #FF5A1F is only ever a graphic:
+   the 36 x 4 bar, the arrow, the dot in the mark. Never text. */
+:root {
+  --bg: #fff; --ink: #0A0A0A; --text: #222; --lead: #333; --ink-2: #444; --ink-3: #5C5C5C;
+  --line: #E6E6E6; --line-c: #D0D0D0; --ph: #F2F2F2; --surface: #F7F7F7;
+  --accent: #FF5A1F; --ev: #0A0A0A; --guess: #5C5C5C;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; }
+body { margin: 0; color: var(--text); font: 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { color: var(--ink-3); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3, h4, h5 { color: var(--ink); }
+h3 { margin: 18px 0 4px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+blockquote { margin: 0; font-size: 21px; line-height: 1.4; font-weight: 500; letter-spacing: -.02em; color: var(--ink); }
+blockquote cite { display: block; margin-top: 8px; font-size: 13px; font-style: normal; font-weight: 400; letter-spacing: 0; color: var(--ink-3); }
+.eyebrow { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-3); }
+.none { color: var(--ink-3); margin: 6px 0; }
+.xa { display: none; }
+
+/* statements */
+.cl { list-style: none; margin: 0; padding: 0; }
+.cl li { display: grid; grid-template-columns: 14px 1fr; gap: 10px; align-items: start; padding: 4px 0; font-size: 13.5px; line-height: 1.5; color: var(--text); }
+.cl.big li { grid-template-columns: 24px 1fr; font-size: 28px; line-height: 1.25; font-weight: 500; letter-spacing: -.025em; color: var(--ink); }
+.cl.big .v { width: 17px; height: 17px; margin-top: 7px; }
+.term { font-weight: 600; color: var(--ink); }
+
+/* the two-state icon; click opens the evidence panel. Research: solid tick. Guess: dashed "?". Shape carries the meaning. */
+.v { position: relative; display: inline-block; width: 14px; height: 14px; margin-top: 3px; cursor: pointer; color: var(--ev); flex: none; }
+.v.guess { color: var(--guess); }
+.v svg { display: block; width: 100%; height: 100%; transition: transform .12s ease; }
+.v:hover svg, .v:focus-visible svg { transform: scale(1.18); }
+/* the story and the "In their words" link (opens the quotes) */
+.story { margin: 0; font-size: 18px; line-height: 1.62; color: var(--text); }
+.say { display: inline-flex; align-items: center; margin-top: 14px; font-size: 15px; font-weight: 500; color: var(--ink);
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer; }
+.say:hover { color: var(--ink-3); }
+.say .qm { display: none; }
+.legend { margin: 0; font-size: 13px; color: var(--ink-3); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.legend .v { margin: 0 0 0 10px; cursor: default; }
+.legend .v:first-child { margin-left: 0; }
+.legend .v:hover svg { transform: none; }
+
+/* images: square, placeholder grey */
+.img { position: relative; overflow: hidden; background: var(--ph); }
+.img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.img.empty { display: flex; align-items: center; justify-content: center; }
+.img .ph { position: absolute; left: 14px; bottom: 12px; font-size: 12px; color: var(--ink-3); }
+.img .initial { font: 600 200px/1 var(--sans); letter-spacing: -.05em; color: var(--line); }
+/* empty slot: a quiet note with the prompt to copy into an image generator */
+.gen { position: absolute; top: 14px; left: 14px; z-index: 2; display: flex; flex-direction: column; gap: 2px; font: 12px/1.45 var(--sans); color: var(--ink-3); }
+.gen-b { display: flex; align-items: center; gap: 8px; }
+.copy, .see { border: 0; background: none; padding: 0; font: 12px/1.45 var(--sans); color: var(--ink-3); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.copy { display: inline-flex; align-items: center; gap: 5px; }
+.copy svg { width: 11px; height: 11px; }
+.copy:hover, .see:hover { color: var(--ink); }
+.copy.ok { color: var(--ink); }
+.gen code, .drawer code { font: 12px var(--mono); background: var(--ph); padding: 1px 5px; }
+.drawer .copy { height: 40px; padding: 0 16px; border: 1px solid var(--line-c); font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: none; }
+.drawer .copy:hover { border-color: var(--ink); }
+.drawer .copy svg { width: 13px; height: 13px; }
+.badge-out .copy { font-size: 11px; }
+/* a small, quiet tag on every real image: lowercase, light scrim so it stays legible on any background */
+.img .ai { position: absolute; left: 8px; bottom: 8px; padding: 1px 6px; font: 400 10px/1.5 var(--sans); letter-spacing: .01em;
+  color: rgba(255,255,255,.92); background: rgba(10,10,10,.3); pointer-events: none; }
+.img .badge-out { position: absolute; top: 10px; right: 10px; padding: 3px 10px; background: #fff; border: 1px solid var(--ink); color: var(--ink); font-size: 11px; }
+
+/* screen 1: left = a large 4:5 portrait beside the name, then the story (context bullets only when there is no story); right = job and a 2x2 grid; signature strip below */
+.screen { min-height: clamp(820px, 100vh, 1000px); }
+.s1 { display: grid; grid-template-columns: minmax(420px, 43%) 1fr; grid-template-rows: 1fr auto; }
+.left { position: relative; padding: 48px 56px 28px; display: flex; flex-direction: column; }
+.idhead { display: grid; grid-template-columns: minmax(200px, 50%) 1fr; gap: 28px; align-items: end; margin-bottom: 30px; }
+.idhead > div { container-type: inline-size; }
+.idhead.long { grid-template-columns: 1fr; }   /* a long name goes under a smaller portrait */
+.idhead.long .portrait { width: 200px; }
+.portrait { position: relative; aspect-ratio: 4 / 5; }
+.portrait img { position: absolute; inset: 0; object-position: 50% 30%; }
+.portrait .initial { font-size: 120px; }
+.portrait .gen { top: 10px; left: 10px; }
+.portrait .ph { left: 10px; right: 10px; }
+/* the name fills its cell: --n = letters in the longest word (set by persona.py), capped at 96 px */
+.s1 h1 { margin: 10px 0 6px; font-size: clamp(36px, calc(100cqi / (var(--n, 4) * .58)), 96px); line-height: .98; font-weight: 600; letter-spacing: -.05em; overflow-wrap: anywhere; }
+.role { margin: 0; font-size: 22px; line-height: 1.35; color: var(--lead); }
+/* 36 x 4 accent bar: the one accent in the left column */
+.sep { display: block; width: 36px; height: 4px; background: var(--accent); margin: 0 0 22px; }
+.left > .say { align-self: flex-start; }
+.portrait .badge-out { top: 8px; right: auto; left: 8px; padding: 2px 8px; font-size: 10px; white-space: nowrap; }
+.portrait .badge-out .copy { font-size: 10px; }
+.left .cl.ctx { margin-top: auto; padding-top: 14px; }
+.left .say + .cl.ctx, .left .story + .cl.ctx { margin-top: 24px; }
+.cl.ctx { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.cl.ctx li { font-size: 13.5px; color: var(--ink-2); }
+.right { padding: 44px 60px 20px; display: flex; flex-direction: column; border-left: 1px solid var(--line); }
+.right > h3:first-child { margin: 0 0 12px; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--ink-3); }
+.quad { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; margin-top: 20px; padding-top: 2px; border-top: 1px solid var(--line); }
+.foot { margin-top: auto; padding-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+/* links with the 40 px arrow: ink text, accent arrow */
+.more, .back { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.more span, .back span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.more:hover, .back:hover { color: var(--ink-3); }
+.arr { width: 40px; height: 12px; flex: none; fill: none; stroke: var(--accent); stroke-width: 1; }
+.back .arr { transform: scaleX(-1); }
+
+/* signature strip: product name left, the author's mark + site right */
+.sign { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 52px; padding: 0 56px; border-top: 1px solid var(--line); }
+.s1 .sign { grid-column: 1 / -1; }
+.sign .prod { font-size: 14px; font-weight: 600; color: var(--ink); }
+.sign .site { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-3); text-decoration: none; }
+.sign .site:hover { color: var(--ink); }
+.mark { width: 22px; height: 22px; overflow: visible; }
+.mark path { fill: none; stroke: var(--ink); stroke-width: 15.3; }
+.mark circle { fill: var(--accent); }
+
+/* screen 2: the moments that hurt most */
+.s2 { display: flex; flex-direction: column; padding: 44px 60px 0; border-top: 1px solid var(--line); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 22px; margin-bottom: 24px; }
+.head .eyebrow { flex-basis: 100%; }
+.head h2 { margin: 6px 0 0; font-size: 48px; line-height: 1.05; font-weight: 600; letter-spacing: -.04em; }
+.head .back { margin-left: auto; }
+.moms { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding-bottom: 28px; }
+.pics { position: relative; margin-bottom: 22px; }
+.scene { aspect-ratio: 2 / 1; }
+.scene .ph { top: 14px; bottom: auto; }
+.pov { position: absolute; right: 16px; bottom: -18px; width: 32%; aspect-ratio: 16 / 10; background: var(--line); border: 4px solid var(--bg); }
+.moment .eyebrow { margin-top: 4px; }
+.moment h2 { display: flex; gap: 10px; align-items: center; margin: 4px 0 8px; font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -.03em; }
+.moment h2 .v { width: 16px; height: 16px; margin: 0; }
+.scene-txt { margin: 0; font-size: 16.5px; line-height: 1.62; color: var(--lead); }
+.moment .say { margin: 10px 0 0; }
+.moment blockquote { font-size: 19px; }
+.moment h3 { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.s2 > .sign { margin: auto -60px 0; padding: 0 60px; }
+
+/* evidence panel (side drawer), opened by clicking an icon or "In their words". White .88 backdrop, 1 px ink border, no shadow */
+body:has(.drawer.open)::before { content: ""; position: fixed; inset: 0; z-index: 40; background: rgba(255,255,255,.88); }
+.drawer { position: fixed; top: 0; right: 0; z-index: 50; width: min(600px, 92vw); height: 100vh; overflow-y: auto; padding: 0 44px 40px;
+  background: #fff; border-left: 1px solid var(--ink); transform: translateX(105%); visibility: hidden; transition: transform .22s ease, visibility .22s;
+  scrollbar-width: thin; scrollbar-color: #8A8A8A transparent; }
+.drawer.open { transform: none; visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }
+.drawer .x { position: absolute; top: 10px; right: 12px; width: 44px; height: 44px; border: 0; background: none; font: 300 26px/1 var(--sans); color: var(--ink); cursor: pointer; }
+.drawer .x:hover { color: var(--ink-3); }
+.drawer .dk { margin: 0 -44px; padding: 22px 64px 20px 44px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
+.drawer h4 { margin: 32px 30px 6px 0; font-size: 28px; line-height: 1.22; font-weight: 600; letter-spacing: -.03em; }
+.drawer .dst { margin: 0 0 8px; font-size: 15px; color: var(--ink-2); }
+.drawer .dstat { margin: 12px 0 0; font-size: 14px; color: var(--ink-2); }
+.drawer .dstat.guess { color: var(--ink-3); }
+.drawer h5 { margin: 26px 0 0; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.drawer h5.con { padding-top: 14px; border-top: 1px solid var(--ink); }
+.drawer .dnote { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); }
+.evl { list-style: none; margin: 0; padding: 0; }
+.evl li { padding: 20px 0 18px; border-bottom: 1px solid var(--line); }
+.evl li:last-child { border-bottom: 0; }
+.evl q { display: block; font-size: 20px; line-height: 1.4; font-weight: 500; letter-spacing: -.02em; color: var(--ink); quotes: "“" "”"; }
+.evl .trace { display: block; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.evl .study, .evl .note { display: block; font-size: 13px; color: var(--ink-3); }
+.evl i { display: block; margin-top: 4px; font: normal 12px var(--mono); color: var(--ink-3); }
+.drawer .ptxt { margin: 16px 0; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); font: 13.5px/1.6 var(--sans); color: var(--text); white-space: pre-wrap; }
+.drawer .dfoot { margin-top: 22px; font-size: 14px; color: var(--ink-3); }
+
+/* enlarged image: click an image (or Enter on it); click anywhere or Esc to close. White backdrop, 1 px ink frame, no shadow */
+.img img[data-zoom] { cursor: zoom-in; }
+.zoom { position: fixed; inset: 0; z-index: 60; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  padding: 56px 24px 24px; background: rgba(255,255,255,.96); cursor: zoom-out; }
+.zoom.open { display: flex; }
+.zoom img { display: block; max-width: min(1920px, 100%); max-height: calc(100vh - 120px); object-fit: contain; border: 1px solid var(--ink); background: var(--ph); }
+.zoom .zcap { margin: 0; font-size: 13px; color: var(--ink-3); }
+.zoom .x { position: absolute; top: 10px; right: 12px; width: 44px; height: 44px; border: 0; background: none; font: 300 26px/1 var(--sans); color: var(--ink); cursor: pointer; }
+
+/* footer */
+.pagefoot { padding: 22px 60px 40px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+.pagefoot p { margin: 3px 0; }
+.pagefoot .access { color: var(--ink-2); }
+
+@media (max-width: 980px) {
+  .foot { flex-wrap: wrap; }
+  .s1 { display: block; }
+  .left { padding: 32px 24px 28px; }
+  .idhead { grid-template-columns: 44% 1fr; gap: 18px; }
+  .idhead.long { grid-template-columns: 1fr; }
+  .portrait .initial { font-size: 72px; }
+  .s1 h1 { font-size: clamp(32px, calc(100cqi / (var(--n, 4) * .58)), 56px); }
+  .role { font-size: 18px; }
+  .right { padding: 32px 24px; border-left: 0; border-top: 1px solid var(--line); }
+  .cl.big li { font-size: 22px; }
+  .quad, .moms { grid-template-columns: 1fr; }
+  .s2 { padding: 36px 24px 0; }
+  .s2 > .sign { margin: auto -24px 0; padding: 0 24px; }
+  .head { flex-wrap: wrap; }
+  .head h2 { font-size: 36px; }
+  .sign { padding: 0 24px; }
+  .drawer { padding: 0 24px 32px; }
+  .drawer .dk { margin: 0 -24px; padding: 22px 64px 20px 24px; }
+  .pagefoot { padding: 20px 24px 32px; }
+}
+
+/* PNG export: persona.html#x-persona and #x-moments show one screen at 1600x900 */
+body:has(#x-persona:target) :is(.s2, .pagefoot), body:has(#x-moments:target) :is(.s1, .pagefoot) { display: none; }
+body:has(.xa:target) { overflow: hidden; }
+body:has(.xa:target) .screen { height: 900px; min-height: 0; overflow: hidden; border: 0; }
+body:has(.xa:target) :is(.more, .back, .say, .hint) { display: none; }   /* nothing to click on a slide */
+body:has(.xa:target) .moms:not(:has(.pics img)) .pics { display: none; }   /* no images made yet: no empty boxes */
+body:has(.xa:target) :is(.drawer, .gen, .zoom) { display: none; }
+</style>
+</head>
+<body>
+<!--PAGE-->
+<aside class="drawer" id="drawer" role="dialog" aria-modal="false" aria-label="Evidence" aria-hidden="true">
+  <button class="x" type="button" aria-label="Close evidence panel">×</button>
+  <div class="dbody"></div>
+</aside>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Enlarged image" aria-hidden="true">
+  <button class="x" type="button" aria-label="Close enlarged image">×</button>
+  <img alt=""><p class="zcap"></p>
+</div>
+<script>
+/* Opens the evidence panel for the statement whose icon (or "In their words" chip) was clicked,
+   the prompt panel for "Read it", and copies image prompts for the "Copy prompt" buttons. */
+(function () {
+  var dr = document.getElementById("drawer"), body = dr.querySelector(".dbody"), last = null;
+  function open(id, from) {
+    var t = document.getElementById("ev-" + id);
+    if (!t) return;
+    body.innerHTML = "";
+    body.appendChild(t.content.cloneNode(true));
+    dr.classList.add("open"); dr.setAttribute("aria-hidden", "false");
+    last = from; dr.querySelector(".x").focus();
+  }
+  function close() {
+    if (!dr.classList.contains("open")) return;
+    dr.classList.remove("open"); dr.setAttribute("aria-hidden", "true");
+    if (last) last.focus();
+  }
+  function copied(btn) {
+    var l = btn.querySelector(".lbl"), t = l.textContent;
+    btn.classList.add("ok"); l.textContent = "Copied";
+    setTimeout(function () { btn.classList.remove("ok"); l.textContent = t; }, 2200);
+  }
+  function copy(id, btn) {
+    var t = document.getElementById("ev-img-" + id);
+    if (!t) return;
+    var text = t.content.querySelector(".ptxt").textContent;
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); copied(btn); } catch (err) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { copied(btn); }, fallback);
+    else fallback();
+  }
+  /* enlarged image */
+  var zm = document.getElementById("zoom"), zimg = zm.querySelector("img"), zcap = zm.querySelector(".zcap"), zlast = null;
+  function zopen(img) {
+    zimg.src = img.currentSrc || img.src; zimg.alt = img.alt; zcap.textContent = img.alt;
+    zm.classList.add("open"); zm.setAttribute("aria-hidden", "false"); zlast = img; zm.querySelector(".x").focus();
+  }
+  function zclose() {
+    if (!zm.classList.contains("open")) return false;
+    zm.classList.remove("open"); zm.setAttribute("aria-hidden", "true"); zimg.removeAttribute("src");
+    if (zlast) zlast.focus();
+    return true;
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#zoom")) { zclose(); return; }
+    var z = e.target.closest("img[data-zoom]");
+    if (z) { e.preventDefault(); zopen(z); return; }
+    var c = e.target.closest("[data-copy]");
+    if (c) { e.preventDefault(); copy(c.getAttribute("data-copy"), c); return; }
+    var v = e.target.closest("[data-ev]");
+    if (v) { e.preventDefault(); open(v.getAttribute("data-ev"), v); return; }
+    if (e.target.closest(".x") || !e.target.closest(".drawer")) close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { if (!zclose()) close(); return; }
+    var zi = e.target.closest && e.target.closest("img[data-zoom]");
+    if (zi && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); zopen(zi); return; }
+    var v = e.target.closest && e.target.closest("span[data-ev]");
+    if (v && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(v.getAttribute("data-ev"), v); }
+  });
+  /* persona.html#ev=P1-PAIN-03 opens the panel for that statement (for sharing a link to the evidence) */
+  var m = location.hash.match(/^#ev=([A-Za-z0-9-]+)$/);
+  if (m) open(m[1], null);
+})();
+</script>
+</body>
+</html>
